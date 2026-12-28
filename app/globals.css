@@ -1,45 +1,60 @@
-@import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&family=Noto+Sans+JP:wght@100..900&family=Rubik:ital,wght@0,300..900;1,300..900&family=Sarala:wght@400;700&family=Tauri&display=swap');
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg-base: #090d12;
+  --bg-elevated: #10161e;
+  --bg-card: #121922;
+  --bg-card-hover: #161f2b;
+  --border-subtle: rgba(226, 232, 240, 0.08);
+  --border-strong: rgba(226, 232, 240, 0.16);
+  --text-primary: #f1f5f9;
+  --text-secondary: #94a3b8;
+  --text-muted: #64748b;
+  --accent: #38bdf8;
+  --accent-soft: rgba(56, 189, 248, 0.12);
+  --accent-hover: #7dd3fc;
+  --emerald: #34d399;
+  --emerald-soft: rgba(52, 211, 153, 0.12);
+  --container-max: 1120px;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-base);
+  color: var(--text-primary);
 }
 
 body {
-  color: var(--foreground);
-  background: var(--background);
-  font-family: 'Montserrat', 'Rubik', 'Sarala', 'Tauri', 'Noto Sans JP' Arial, Helvetica, sans-serif;
+  margin: 0;
+  color: var(--text-primary);
+  background-color: var(--bg-base);
+  font-family: var(--font-geist-sans), -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
 }
 
-h2 {
-  font-family: 'Montserrat', sans-serif;
-  font-weight: 500;
-  font-size: 4rem;
-  color: #c8efff;
+::selection {
+  background: rgba(56, 189, 248, 0.25);
+  color: var(--text-primary);
 }
 
-h3 {
-  color: #c8efff;
-  font-size: 2rem;
-  font-family: 'Montserrat', sans-serif;
-  font-weight: 400;
-  letter-spacing: 0.05em;
+a {
+  color: inherit;
 }
 
-p {
-  font-family: 'Noto Sans JP', sans-serif;
-  font-weight: 300;
-  color: #F5F5F5;
-  font-size: 1.2rem;
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+section {
+  scroll-margin-top: 84px;
 }

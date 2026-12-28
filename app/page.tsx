@@ -1,30 +1,33 @@
 "use client";
-import React, { useEffect, useState, useMemo } from 'react';
+
+import React, { useState, useMemo } from 'react';
 import Image from 'next/image';
 import { useTranslation } from 'react-i18next';
 import styles from './styles/page.module.css';
 import ProjectModal from './components/ProjectModal';
 import StoreLinks, { StoreLinksData } from './components/StoreLinks';
-import storeStyles from './components/storeLinks.module.css';
 
 interface ContentSection {
   type: 'text' | 'image';
   content: string;
-  altText?: string; // Only needed for images
+  altText?: string;
 }
 
 interface Project {
   id: number;
   title: string;
-  description: string; // Short description for the card
-  image: string; // Main preview image
+  description: string;
+  image: string;
   altText: string;
   technologies: string[];
-  status?: string; // Optional status badge
+  status?: string;
   featured?: boolean;
+  hidden?: boolean;
+  eyebrow?: string;
+  highlights?: string[];
   previewImages?: string[];
   storeLinks?: StoreLinksData;
-  content: ContentSection[]; // Array of content sections for the modal
+  content: ContentSection[];
 }
 
 const HAIRPLANT_STORES: StoreLinksData = {
@@ -36,127 +39,118 @@ const HAIRPLANT_STORES: StoreLinksData = {
 const IBM_CERTIFICATE_URL = 'https://coursera.org/share/a43acddb5fcf0a05d3d69efc4f23cafdv';
 const IBM_COURSE_URL = 'https://www.coursera.org/professional-certificates/ibm-backend-development';
 const GOOGLE_COURSE_URL = 'https://www.coursera.org/professional-certificates/google-cybersecurity';
-const IBM_SKILLS = [
-  'Python',
-  'Django',
-  'Docker',
-  'Kubernetes',
-  'SQL',
-  'Git',
-  'Microservices',
-  'DevOps',
-];
 
-const FOCUS_KEYS = ['apps', 'web', 'design'] as const;
-const STACK = [
+const IBM_SKILLS = ['Python', 'Django', 'Docker', 'Kubernetes', 'SQL', 'Git', 'Microservices', 'DevOps'];
+const GOOGLE_SKILLS = ['Network Security', 'Encryption', 'Threat Detection', 'SIEM', 'Linux', 'SQL', 'Python'];
+
+const FOCUS_KEYS = ['flutter', 'cyber', 'ai', 'backend'] as const;
+const CORE_STACK = [
   'Flutter',
   'Dart',
-  'React',
-  'Next.js',
-  'Vue',
-  'Nuxt',
   'Firebase',
   'Supabase',
-  'Figma',
-  'WordPress',
+  'Python',
+  'Cybersecurity',
+  'AI Workflows',
+  'Next.js',
+  'TypeScript',
+  'Docker',
+  'SQL',
+  'Git',
 ];
 
+const METRIC_KEYS = ['shipped', 'pillars', 'backend', 'security'] as const;
+
 export default function Home() {
-  const [typedText, setTypedText] = useState('');
-  const [showCursor, setShowCursor] = useState(false);
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
-  const fullText = 'Sccharling';
-  const typingSpeed = 100;
   const { t } = useTranslation();
 
-  useEffect(() => {
-    let index = 0;
-    const interval = setInterval(() => {
-      if (index < fullText.length - 1) {
-        setTypedText((prev) => prev + fullText[index]);
-        index++;
-      } else {
-        clearInterval(interval);
-        setShowCursor(true);
-      }
-    }, typingSpeed);
-    return () => clearInterval(interval);
-  }, [fullText, typingSpeed]);
+  const projectsData: Project[] = useMemo(() => {
+    const hairplantHighlights = t('projects.hairplant.highlights', { returnObjects: true });
 
-  const projectsData: Project[] = useMemo(() => [
-    {
-      id: 4,
-      title: t('projects.hairplant.title'),
-      description: t('projects.hairplant.description'),
-      image: "/images/hairplant-logo.jpg",
-      altText: t('projects.hairplant.title'),
-      technologies: ["Flutter", "Dart", "Firebase", "Supabase", "iOS", "Android"],
-      status: t('projects.hairplant.status'),
-      featured: true,
-      previewImages: [
-        "/images/hairplant-ios-3.png",
-        "/images/hairplant-ios-1.png",
-        "/images/hairplant-ios-4.png",
-      ],
-      storeLinks: HAIRPLANT_STORES,
-      content: [
-        { type: "text", content: t('projects.hairplant.content1') },
-        { type: "image", content: "/images/hairplant-ios-1.png", altText: "Hairplant redesigned home screen" },
-        { type: "text", content: t('projects.hairplant.content2') },
-        { type: "image", content: "/images/hairplant-ios-2.png", altText: "Hairplant daily aftercare routine" },
-        { type: "text", content: t('projects.hairplant.content3') },
-        { type: "image", content: "/images/hairplant-ios-3.png", altText: "Hairplant guides after the redesign" }
-      ]
-    },
-    {
-      id: 1,
-      title: t('projects.internship.title'),
-      description: t('projects.internship.description'),
-      image: "/images/efterskoleLogin.png",
-      altText: t('projects.internship.title'),
-      technologies: ["Flutter", "Dart", "Firebase", "Firestore", "Cloud Storage"],
-      content: [
-        { type: "text", content: t('projects.internship.content1') },
-        { type: "image", content: "/images/efterskole.jpg", altText: "Firebase authentication implementation" },
-        { type: "text", content: t('projects.internship.content2') },
-        { type: "image", content: "/images/efmentor.png", altText: "Mentor admin side" },
-        { type: "text", content: t('projects.internship.content3') }
-      ]
-    },
-    {
-      id: 2,
-      title: t('projects.exam.title'),
-      description: t('projects.exam.description'),
-      image: "/images/metteMunk.png",
-      altText: t('projects.exam.title'),
-      technologies: ["Vue.js", "Nuxt.js", "JavaScript", "HTML", "CSS"],
-      content: [
-        { type: "text", content: t('projects.exam.content1') },
-        { type: "image", content: "/images/data.png", altText: "Eksamensopgave wireframes" },
-        { type: "text", content: t('projects.exam.content2') },
-        { type: "image", content: "/images/redesign.png", altText: "Eksamensopgave redesign" },
-        { type: "text", content: t('projects.exam.content3') }
-      ]
-    },
-    {
-      id: 3,
-      title: t('projects.portfolio.title'),
-      description: t('projects.portfolio.description'),
-      image: "/images/scharling.png",
-      altText: t('projects.portfolio.title'),
-      technologies: ["Next.js", "React", "TypeScript", "AI"],
-      content: [
-        { type: "text", content: t('projects.portfolio.content1') },
-        { type: "image", content: "/images/portscroll.png", altText: "Portfolio design process" },
-        { type: "text", content: t('projects.portfolio.content2') },
-        { type: "image", content: "/images/mobile.png", altText: "Portfolio responsive design" },
-        { type: "text", content: t('projects.portfolio.content3') }
-      ]
-    },
-  ], [t]);
+    return [
+      {
+        id: 4,
+        title: t('projects.hairplant.title'),
+        description: t('projects.hairplant.description'),
+        image: '/images/hairplant-logo.jpg',
+        altText: t('projects.hairplant.title'),
+        technologies: ['Flutter', 'Dart', 'Firebase', 'Supabase', 'iOS', 'Android'],
+        status: t('projects.hairplant.status'),
+        featured: true,
+        eyebrow: t('projects.featuredLabel'),
+        highlights: Array.isArray(hairplantHighlights) ? (hairplantHighlights as string[]) : [],
+        previewImages: [
+          '/images/hairplant-ios-3.png',
+          '/images/hairplant-ios-1.png',
+          '/images/hairplant-ios-4.png',
+        ],
+        storeLinks: HAIRPLANT_STORES,
+        content: [
+          { type: 'text', content: t('projects.hairplant.content1') },
+          { type: 'image', content: '/images/hairplant-ios-1.png', altText: 'Hairplant home screen' },
+          { type: 'text', content: t('projects.hairplant.content2') },
+          { type: 'image', content: '/images/hairplant-ios-2.png', altText: 'Hairplant daily aftercare routine' },
+          { type: 'text', content: t('projects.hairplant.content3') },
+          { type: 'image', content: '/images/hairplant-ios-3.png', altText: 'Hairplant guides screen' },
+        ],
+      },
+      {
+        id: 3,
+        title: t('projects.portfolio.title'),
+        description: t('projects.portfolio.description'),
+        image: '/images/scharling.png',
+        altText: t('projects.portfolio.title'),
+        eyebrow: t('projects.portfolio.eyebrow'),
+        technologies: ['Next.js', 'React', 'TypeScript', 'AI Workflows'],
+        content: [
+          { type: 'text', content: t('projects.portfolio.content1') },
+          { type: 'image', content: '/images/portscroll.png', altText: 'Portfolio layout design' },
+          { type: 'text', content: t('projects.portfolio.content2') },
+          { type: 'image', content: '/images/mobile.png', altText: 'Portfolio responsive layout' },
+          { type: 'text', content: t('projects.portfolio.content3') },
+        ],
+      },
+      {
+        // Hidden from portfolio view to keep focus on Flutter, Dart, Cybersecurity & AI
+        id: 1,
+        hidden: true,
+        title: t('projects.internship.title'),
+        description: t('projects.internship.description'),
+        image: '/images/efterskoleLogin.png',
+        altText: t('projects.internship.title'),
+        technologies: ['Flutter', 'Dart', 'Firebase', 'Firestore', 'Cloud Storage'],
+        content: [
+          { type: 'text', content: t('projects.internship.content1') },
+          { type: 'image', content: '/images/efterskole.jpg', altText: 'Firebase authentication implementation' },
+          { type: 'text', content: t('projects.internship.content2') },
+          { type: 'image', content: '/images/efmentor.png', altText: 'Mentor admin side' },
+          { type: 'text', content: t('projects.internship.content3') },
+        ],
+      },
+      {
+        // Hidden from portfolio view to keep focus on Flutter, Dart, Cybersecurity & AI
+        id: 2,
+        hidden: true,
+        title: t('projects.exam.title'),
+        description: t('projects.exam.description'),
+        image: '/images/metteMunk.png',
+        altText: t('projects.exam.title'),
+        technologies: ['Vue.js', 'Nuxt.js', 'JavaScript', 'HTML', 'CSS'],
+        content: [
+          { type: 'text', content: t('projects.exam.content1') },
+          { type: 'image', content: '/images/data.png', altText: 'Exam project wireframes' },
+          { type: 'text', content: t('projects.exam.content2') },
+          { type: 'image', content: '/images/redesign.png', altText: 'Exam project redesign' },
+          { type: 'text', content: t('projects.exam.content3') },
+        ],
+      },
+    ];
+  }, [t]);
 
-  const featuredProject = projectsData.find((project) => project.featured);
-  const supportingProjects = projectsData.filter((project) => !project.featured);
+  const visibleProjects = projectsData.filter((project) => !project.hidden);
+  const featuredProject = visibleProjects.find((project) => project.featured);
+  const supportingProjects = visibleProjects.filter((project) => !project.featured);
 
   const openProjectModal = (project: Project) => {
     setSelectedProject(project);
@@ -165,92 +159,120 @@ export default function Home() {
 
   const closeProjectModal = () => {
     setSelectedProject(null);
-    document.body.style.overflow = 'auto';
+    document.body.style.overflow = '';
+  };
+
+  const scrollToProjects = () => {
+    document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' });
   };
 
   return (
-    <>
-      <div className={styles.frontContainer}>
-        <div className={styles.hero}>
-          <h1 className={styles.heroText}>
-            {typedText}
-            {showCursor && <span className={styles.blinkingCursor}>_</span>}
-          </h1>
-          <p className={styles.heroSubText}>{t('hero.subtitle')}</p>
-        </div>
-      </div>
+    <main className={styles.page}>
+      {/* Hero */}
+      <section className={styles.heroSection} aria-label="Introduction">
+        <div className={styles.container}>
+          <div className={styles.heroGrid}>
+            <div className={styles.heroContent}>
+              <p className={styles.heroEyebrow}>{t('hero.eyebrow')}</p>
+              <h1 className={styles.heroTitle}>{t('hero.title')}</h1>
+              <p className={styles.heroSubtitle}>{t('hero.subtitle')}</p>
 
-      <section id="aboutMe" className={styles.aboutMe}>
-        <h2 className={styles.sectionTitle}>{t('about.title')}</h2>
-        <div className={styles.aboutMeWrapper}>
-          <article className={`${styles.projectDarkWrapper} ${styles.featuredProject} ${styles.featuredAbout}`}>
-            <div className={styles.portraitStage}>
-              <div className={styles.portraitFrame}>
+              <div className={styles.heroActions}>
+                <button type="button" className={styles.primaryBtn} onClick={scrollToProjects}>
+                  {t('hero.primaryCta')}
+                  <span aria-hidden="true">→</span>
+                </button>
+                <a
+                  href="/CV.pdf"
+                  className={styles.secondaryBtn}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {t('hero.secondaryCta')}
+                </a>
+              </div>
+
+              <div className={styles.heroMetaLinks}>
+                <a href="https://github.com/FlareRaxer" target="_blank" rel="noopener noreferrer">
+                  {t('hero.githubLabel')} ↗
+                </a>
+                <a
+                  href="https://www.linkedin.com/in/jonas-jensen-82860663"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {t('hero.linkedinLabel')} ↗
+                </a>
+                <a href="mailto:jonaskruse123@gmail.com">{t('hero.emailLabel')} ↗</a>
+              </div>
+            </div>
+
+            <div className={styles.heroPortraitWrap}>
+              <div className={styles.heroPortrait}>
                 <Image
-                  src="/images/meFace.png"
-                  alt={t('about.name')}
-                  width={600}
-                  height={750}
+                  src="/images/me_forside.jpg"
+                  alt={t('hero.title')}
+                  width={680}
+                  height={680}
                   priority
+                  className={styles.portraitImg}
                 />
               </div>
             </div>
-            <div className={`${styles.projectText} ${styles.featuredText}`}>
-              <p className={styles.featuredEyebrow}>
-                {t('about.eyebrow')}
-                <span className={styles.featuredDot} />
-                {t('about.kicker')}
-              </p>
-              <h3>{t('about.name')}</h3>
-              <p>{t('about.lead')}</p>
-              <ul className={styles.projectTechnologies}>
-                <li>Flutter</li>
-                <li>React</li>
-                <li>Vue</li>
-                <li>Python</li>
-              </ul>
-              <div className={storeStyles.storeLinks}>
-                <button
-                  type="button"
-                  className={storeStyles.storeBtn}
-                  onClick={() => {
-                    document.getElementById('aboutProjects')?.scrollIntoView({ behavior: 'smooth' });
-                  }}
-                >
-                  <span className={storeStyles.storeCopy}>
-                    <span className={storeStyles.storeEyebrow}>{t('about.seeWorkEyebrow')}</span>
-                    <span className={storeStyles.storeName}>{t('about.seeWork')}</span>
-                  </span>
-                </button>
+          </div>
+
+          {/* Key figures strip */}
+          <div className={styles.metricsStrip} role="list">
+            {METRIC_KEYS.map((key) => (
+              <div key={key} className={styles.metricItem} role="listitem">
+                <span className={styles.metricValue}>{t(`metrics.${key}.value`)}</span>
+                <span className={styles.metricLabel}>{t(`metrics.${key}.label`)}</span>
               </div>
-            </div>
-          </article>
-          <div className={styles.focusBlock}>
-            <p className={styles.featuredEyebrow}>{t('about.focusTitle')}</p>
-            <div className={styles.focusGrid}>
-              {FOCUS_KEYS.map((key) => (
-                <div key={key} className={styles.focusCard}>
-                  <h3>{t(`about.focus.${key}.title`)}</h3>
-                  <p>{t(`about.focus.${key}.text`)}</p>
-                  <span className={styles.focusProof}>{t(`about.focus.${key}.proof`)}</span>
-                </div>
-              ))}
-            </div>
-            <ul className={styles.stackChips} aria-label={t('about.stackLabel')}>
-              {STACK.map((item) => (
-                <li key={item}>{item}</li>
-              ))}
-            </ul>
+            ))}
           </div>
         </div>
       </section>
 
-      <section id="aboutProjects" className={styles.aboutProjects}>
-        <h2 className={styles.sectionTitle}>{t('projects.title')}</h2>
-        <div className={styles.projectWrapper}>
+      {/* Core Focus */}
+      <section id="focus" className={styles.section}>
+        <div className={styles.container}>
+          <div className={styles.sectionHeader}>
+            <p className={styles.sectionEyebrow}>{t('about.eyebrow')}</p>
+            <h2 className={styles.sectionTitle}>{t('about.title')}</h2>
+            <p className={styles.sectionSubtitle}>{t('about.subtitle')}</p>
+          </div>
+
+          <div className={styles.focusGrid}>
+            {FOCUS_KEYS.map((key) => (
+              <article key={key} className={styles.focusCard}>
+                <span className={styles.focusIndex}>{t(`about.focus.${key}.index`)}</span>
+                <h3>{t(`about.focus.${key}.title`)}</h3>
+                <p>{t(`about.focus.${key}.text`)}</p>
+                <span className={styles.focusProof}>{t(`about.focus.${key}.proof`)}</span>
+              </article>
+            ))}
+          </div>
+
+          <ul className={styles.stackRow} aria-label={t('about.stackLabel')}>
+            {CORE_STACK.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      {/* Selected Projects */}
+      <section id="projects" className={styles.section}>
+        <div className={styles.container}>
+          <div className={styles.sectionHeader}>
+            <p className={styles.sectionEyebrow}>{t('projects.eyebrow')}</p>
+            <h2 className={styles.sectionTitle}>{t('projects.title')}</h2>
+            <p className={styles.sectionSubtitle}>{t('projects.subtitle')}</p>
+          </div>
+
           {featuredProject && (
             <article
-              className={`${styles.projectDarkWrapper} ${styles.featuredProject}`}
+              className={styles.featuredCard}
               onClick={() => openProjectModal(featuredProject)}
             >
               <div className={styles.phoneStage} aria-hidden="true">
@@ -263,22 +285,20 @@ export default function Home() {
                         : styles.phoneCenter;
                   return (
                     <div key={src} className={`${styles.phone} ${phoneClass}`}>
-                      <Image
-                        src={src}
-                        alt=""
-                        width={390}
-                        height={844}
-                      />
+                      <Image src={src} alt="" width={390} height={844} />
                     </div>
                   );
                 })}
               </div>
-              <div className={`${styles.projectText} ${styles.featuredText}`}>
-                <p className={styles.featuredEyebrow}>
-                  {t('projects.featuredLabel')}
-                  <span className={styles.featuredDot} />
-                  {t('projects.availableOnStores')}
-                </p>
+
+              <div className={styles.featuredContent}>
+                <div className={styles.cardTopMeta}>
+                  <span className={styles.cardEyebrow}>{featuredProject.eyebrow}</span>
+                  {featuredProject.status && (
+                    <span className={styles.liveBadge}>{featuredProject.status}</span>
+                  )}
+                </div>
+
                 <div className={styles.featuredTitleRow}>
                   <Image
                     src={featuredProject.image}
@@ -289,283 +309,239 @@ export default function Home() {
                   />
                   <h3>{featuredProject.title}</h3>
                 </div>
-                <p>{featuredProject.description}</p>
-                <ul className={styles.projectTechnologies}>
+
+                <p className={styles.cardDescription}>{featuredProject.description}</p>
+
+                {featuredProject.highlights && featuredProject.highlights.length > 0 && (
+                  <ul className={styles.highlightsList}>
+                    {featuredProject.highlights.map((item) => (
+                      <li key={item}>{item}</li>
+                    ))}
+                  </ul>
+                )}
+
+                <ul className={styles.techTags}>
                   {featuredProject.technologies.map((tech) => (
                     <li key={tech}>{tech}</li>
                   ))}
-                  {featuredProject.status && (
-                    <li className={styles.projectStatus}>{featuredProject.status}</li>
-                  )}
                 </ul>
-                {featuredProject.storeLinks && (
-                  <StoreLinks links={featuredProject.storeLinks} />
-                )}
+
+                {featuredProject.storeLinks && <StoreLinks links={featuredProject.storeLinks} />}
+
                 <button
                   type="button"
-                  className={styles.readStory}
+                  className={styles.inlineLinkBtn}
                   onClick={(event) => {
                     event.stopPropagation();
                     openProjectModal(featuredProject);
                   }}
                 >
-                  {t('projects.readStory')}
+                  {t('projects.readStory')} <span aria-hidden="true">→</span>
                 </button>
               </div>
             </article>
           )}
+
           {supportingProjects.map((project) => (
-            <div 
-              key={project.id} 
-              className={`${styles.projectDarkWrapper} ${styles.clickable}`}
+            <article
+              key={project.id}
+              className={styles.projectRowCard}
               onClick={() => openProjectModal(project)}
-              data-read-more={t('projects.readMore')}
             >
-              <div className={styles.projectPic}>
-                <Image 
-                  src={project.image} 
+              <div className={styles.projectThumb}>
+                <Image
+                  src={project.image}
                   alt={project.altText}
-                  width={600}
+                  width={640}
                   height={400}
+                  className={styles.projectThumbImg}
                 />
               </div>
-              <div className={styles.projectText}>
+              <div className={styles.projectRowBody}>
+                {project.eyebrow && <span className={styles.cardEyebrow}>{project.eyebrow}</span>}
                 <h3>{project.title}</h3>
-                <p>{project.description}</p>
-                <ul className={styles.projectTechnologies}>
-                  {project.technologies.map((tech, index) => (
-                    <li key={index}>{tech}</li>
+                <p className={styles.cardDescription}>{project.description}</p>
+                <ul className={styles.techTags}>
+                  {project.technologies.map((tech) => (
+                    <li key={tech}>{tech}</li>
                   ))}
-                  {project.status && (
-                    <li className={styles.projectStatus}>{project.status}</li>
-                  )}
                 </ul>
+                <button
+                  type="button"
+                  className={styles.inlineLinkBtn}
+                  onClick={(event) => {
+                    event.stopPropagation();
+                    openProjectModal(project);
+                  }}
+                >
+                  {t('projects.readMore')} <span aria-hidden="true">→</span>
+                </button>
               </div>
-            </div>
+            </article>
           ))}
-          <article className={`${styles.projectDarkWrapper} ${styles.featuredProject} ${styles.featuredNow}`}>
-            <div className={styles.certStage} aria-hidden="true">
-              <div className={`${styles.certPlaque} ${styles.nowPlaque}`}>
-                <span className={styles.certKind}>{t('projects.now.eyebrow')}</span>
-                <strong>Hairplant</strong>
-                <span className={styles.certComplete}>Live</span>
-                <span className={styles.certMeta}>iOS · Android</span>
-              </div>
-            </div>
-            <div className={`${styles.projectText} ${styles.featuredText}`}>
-              <p className={styles.featuredEyebrow}>
-                {t('projects.now.eyebrow')}
-                <span className={styles.featuredDot} />
-                {t('projects.now.kicker')}
-              </p>
-              <h3>{t('projects.now.title')}</h3>
-              <p>{t('projects.now.description')}</p>
-              <ul className={styles.projectTechnologies}>
-                <li>Flutter</li>
-                <li>iOS</li>
-                <li>Android</li>
-                <li className={styles.projectStatus}>{t('projects.now.status')}</li>
-              </ul>
-              <div className={storeStyles.storeLinks}>
-                <button
-                  type="button"
-                  className={storeStyles.storeBtn}
-                  onClick={(event) => {
-                    event.stopPropagation();
-                    if (featuredProject) openProjectModal(featuredProject);
-                  }}
-                >
-                  <span className={storeStyles.storeCopy}>
-                    <span className={storeStyles.storeEyebrow}>{t('projects.now.readHairplantEyebrow')}</span>
-                    <span className={storeStyles.storeName}>{t('projects.now.readHairplant')}</span>
-                  </span>
-                </button>
-                <button
-                  type="button"
-                  className={storeStyles.storeBtn}
-                  onClick={(event) => {
-                    event.stopPropagation();
-                    document.getElementById('endingFooter')?.scrollIntoView({ behavior: 'smooth' });
-                  }}
-                >
-                  <span className={storeStyles.storeCopy}>
-                    <span className={storeStyles.storeEyebrow}>{t('projects.now.contactCtaEyebrow')}</span>
-                    <span className={storeStyles.storeName}>{t('projects.now.contactCta')}</span>
-                  </span>
-                </button>
-              </div>
-            </div>
-          </article>
+
+          <div className={styles.githubStrip}>
+            <p>{t('projects.githubNote')}</p>
+            <a
+              href="https://github.com/FlareRaxer"
+              target="_blank"
+              rel="noopener noreferrer"
+              className={styles.secondaryBtn}
+            >
+              {t('projects.githubCta')} <span aria-hidden="true">↗</span>
+            </a>
+          </div>
         </div>
       </section>
 
-      <section id="myCertificates" className={styles.myCertificates}>
-        <h2 className={styles.sectionTitle}>{t('certificates.title')}</h2>
-        <div className={styles.certificatesWrapper}>
-          <article className={`${styles.projectDarkWrapper} ${styles.featuredProject} ${styles.featuredCertificate}`}>
-            <div className={styles.certStage} aria-hidden="true">
-              <div className={styles.certPlaque}>
-                <span className={styles.certIssuer}>IBM</span>
-                <strong>Backend Professional</strong>
-                <span className={styles.certKind}>Certificate</span>
-                <span className={styles.certComplete}>100%</span>
-                <span className={styles.certMeta}>Coursera</span>
+      {/* Credentials */}
+      <section id="credentials" className={styles.section}>
+        <div className={styles.container}>
+          <div className={styles.sectionHeader}>
+            <p className={styles.sectionEyebrow}>{t('certificates.eyebrow')}</p>
+            <h2 className={styles.sectionTitle}>{t('certificates.title')}</h2>
+            <p className={styles.sectionSubtitle}>{t('certificates.subtitle')}</p>
+          </div>
+
+          <div className={styles.credentialsGrid}>
+            <article className={styles.credentialCard}>
+              <div className={styles.credentialTop}>
+                <span className={styles.issuerLabel}>{t('certificates.ibm.issuer')}</span>
+                <span className={styles.liveBadge}>{t('certificates.completedBadge')}</span>
               </div>
-            </div>
-            <div className={`${styles.projectText} ${styles.featuredText}`}>
-              <p className={styles.featuredEyebrow}>
-                {t('certificates.featuredLabel')}
-                <span className={styles.featuredDot} />
-                {t('certificates.ibm.progress')}
-              </p>
+
               <h3>{t('certificates.ibm.title')}</h3>
-              <p>{t('certificates.ibm.description')}</p>
-              <ul className={styles.projectTechnologies}>
+              <p className={styles.cardDescription}>{t('certificates.ibm.description')}</p>
+
+              <div className={styles.progressBlock}>
+                <div className={styles.progressHeader}>
+                  <span>{t('certificates.featuredLabel')}</span>
+                  <span className={styles.progressValue}>{t('certificates.ibm.progress')}</span>
+                </div>
+                <div className={styles.progressTrack}>
+                  <div className={`${styles.progressFill} ${styles.progressComplete}`} style={{ width: '100%' }} />
+                </div>
+              </div>
+
+              <ul className={styles.techTags}>
                 {IBM_SKILLS.map((skill) => (
                   <li key={skill}>{skill}</li>
                 ))}
-                <li className={styles.projectStatus}>{t('certificates.completedBadge')}</li>
               </ul>
-              <div className={storeStyles.storeLinks}>
+
+              <div className={styles.credentialActions}>
                 <a
                   href={IBM_CERTIFICATE_URL}
-                  className={storeStyles.storeBtn}
+                  className={styles.primaryBtn}
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={t('certificates.viewCertificateAria')}
                 >
-                  <span className={storeStyles.storeCopy}>
-                    <span className={storeStyles.storeEyebrow}>{t('certificates.viewCertificateEyebrow')}</span>
-                    <span className={storeStyles.storeName}>{t('certificates.viewCertificate')}</span>
-                  </span>
+                  {t('certificates.viewCertificate')} <span aria-hidden="true">↗</span>
                 </a>
                 <a
                   href={IBM_COURSE_URL}
-                  className={storeStyles.storeBtn}
+                  className={styles.secondaryBtn}
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  <span className={storeStyles.storeCopy}>
-                    <span className={storeStyles.storeEyebrow}>{t('certificates.aboutCourseEyebrow')}</span>
-                    <span className={storeStyles.storeName}>{t('certificates.aboutCourse')}</span>
-                  </span>
+                  {t('certificates.aboutCourse')}
                 </a>
               </div>
-            </div>
-          </article>
+            </article>
 
-          <div className={`${styles.projectDarkWrapper} ${styles.certificateSupport}`}>
-            <div className={styles.featuredText}>
-              <p className={styles.featuredEyebrow}>
-                {t('certificates.inProgressLabel')}
-                <span className={styles.featuredDot} />
-                {t('certificates.google.progress')}
-              </p>
+            <article className={styles.credentialCard}>
+              <div className={styles.credentialTop}>
+                <span className={styles.issuerLabel}>{t('certificates.google.issuer')}</span>
+                <span className={styles.progressBadge}>{t('certificates.inProgressLabel')}</span>
+              </div>
+
               <h3>{t('certificates.google.title')}</h3>
-              <p>{t('certificates.google.description')}</p>
-              <div className={styles.progressContainer}>
-                <div className={styles.progressBar}>
-                  <div className={styles.progressFill} style={{width: '90%'}}></div>
+              <p className={styles.cardDescription}>{t('certificates.google.description')}</p>
+
+              <div className={styles.progressBlock}>
+                <div className={styles.progressHeader}>
+                  <span>{t('certificates.inProgressLabel')}</span>
+                  <span className={styles.progressValue}>{t('certificates.google.progress')}</span>
+                </div>
+                <div className={styles.progressTrack}>
+                  <div className={styles.progressFill} style={{ width: '90%' }} />
                 </div>
               </div>
-              <div className={storeStyles.storeLinks}>
+
+              <ul className={styles.techTags}>
+                {GOOGLE_SKILLS.map((skill) => (
+                  <li key={skill}>{skill}</li>
+                ))}
+              </ul>
+
+              <div className={styles.credentialActions}>
                 <a
                   href={GOOGLE_COURSE_URL}
-                  className={storeStyles.storeBtn}
+                  className={styles.secondaryBtn}
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={t('certificates.google.aboutCourseAria')}
                 >
-                  <span className={storeStyles.storeCopy}>
-                    <span className={storeStyles.storeEyebrow}>{t('certificates.aboutCourseEyebrow')}</span>
-                    <span className={storeStyles.storeName}>{t('certificates.aboutCourse')}</span>
-                  </span>
+                  {t('certificates.aboutCourse')} <span aria-hidden="true">↗</span>
                 </a>
               </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      {/* Contact */}
+      <section id="contact" className={styles.contactSection}>
+        <div className={styles.container}>
+          <div className={styles.contactCard}>
+            <p className={styles.sectionEyebrow}>{t('contact.eyebrow')}</p>
+            <h2 className={styles.contactTitle}>{t('contact.title')}</h2>
+            <p className={styles.contactDescription}>{t('contact.description')}</p>
+
+            <div className={styles.contactActions}>
+              <a href="mailto:jonaskruse123@gmail.com" className={styles.primaryBtn}>
+                {t('contact.email')}
+                <span aria-hidden="true">→</span>
+              </a>
+              <a
+                href="/CV.pdf"
+                className={styles.secondaryBtn}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {t('contact.downloadCv')}
+              </a>
+              <a
+                href="https://www.linkedin.com/in/jonas-jensen-82860663"
+                className={styles.secondaryBtn}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {t('contact.linkedin')} ↗
+              </a>
+              <a
+                href="https://github.com/FlareRaxer"
+                className={styles.secondaryBtn}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {t('contact.github')} ↗
+              </a>
             </div>
           </div>
         </div>
       </section>
 
-      <section id="endingFooter" className={styles.endingFooter}>
-        <h2 className={styles.sectionTitle}>{t('contact.title')}</h2>
-        <div className={styles.endingWrapper}>
-          <article className={`${styles.projectDarkWrapper} ${styles.featuredProject} ${styles.featuredContact}`}>
-            <div className={styles.certStage} aria-hidden="true">
-              <div className={`${styles.certPlaque} ${styles.contactPlaque}`}>
-                <span className={styles.certIssuer}>{t('contact.plaqueName')}</span>
-                <strong>{t('contact.plaqueRole')}</strong>
-                <span className={styles.certKind}>{t('contact.plaquePlace')}</span>
-                <span className={styles.certMeta}>{t('contact.kicker')}</span>
-              </div>
-            </div>
-            <div className={`${styles.projectText} ${styles.featuredText}`}>
-              <p className={styles.featuredEyebrow}>
-                {t('contact.eyebrow')}
-                <span className={styles.featuredDot} />
-                {t('contact.kicker')}
-              </p>
-              <h3>{t('contact.headline')}</h3>
-              <p>{t('contact.description')}</p>
-              <div className={storeStyles.storeLinks}>
-                <a
-                  href="mailto:jonaskruse123@gmail.com"
-                  className={storeStyles.storeBtn}
-                  aria-label="Email"
-                >
-                  <span className={storeStyles.storeCopy}>
-                    <span className={storeStyles.storeEyebrow}>{t('contact.emailEyebrow')}</span>
-                    <span className={storeStyles.storeName}>{t('contact.email')}</span>
-                  </span>
-                </a>
-                <a
-                  href="https://github.com/FlareRaxer"
-                  className={storeStyles.storeBtn}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="GitHub"
-                >
-                  <span className={storeStyles.storeCopy}>
-                    <span className={storeStyles.storeEyebrow}>{t('contact.githubEyebrow')}</span>
-                    <span className={storeStyles.storeName}>{t('contact.github')}</span>
-                  </span>
-                </a>
-                <a
-                  href="https://www.linkedin.com/in/jonas-jensen-82860663"
-                  className={storeStyles.storeBtn}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="LinkedIn"
-                >
-                  <span className={storeStyles.storeCopy}>
-                    <span className={storeStyles.storeEyebrow}>{t('contact.linkedinEyebrow')}</span>
-                    <span className={storeStyles.storeName}>{t('contact.linkedin')}</span>
-                  </span>
-                </a>
-                <a
-                  href="/cv.pdf"
-                  className={storeStyles.storeBtn}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="Download CV"
-                >
-                  <span className={storeStyles.storeCopy}>
-                    <span className={storeStyles.storeEyebrow}>{t('contact.cvEyebrow')}</span>
-                    <span className={storeStyles.storeName}>{t('contact.downloadCv')}</span>
-                  </span>
-                </a>
-              </div>
-            </div>
-          </article>
+      <footer className={styles.footer}>
+        <div className={styles.container}>
+          <p>{t('contact.footerNote')}</p>
         </div>
-      </section>
+      </footer>
 
       {selectedProject && (
-        <ProjectModal 
-          project={selectedProject} 
-          onClose={closeProjectModal} 
-        />
+        <ProjectModal project={selectedProject} onClose={closeProjectModal} />
       )}
-    </>
+    </main>
   );
 }

@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useState, useRef } from 'react';
+import React, { useEffect, useState } from 'react';
 import Image from 'next/image';
 import { useTranslation } from 'react-i18next';
 import './navbar.css';
@@ -9,14 +9,16 @@ const Navbar = () => {
   const [activeSection, setActiveSection] = useState<string | null>(null);
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrollProgress, setScrollProgress] = useState(0);
-  const [showNavbar, setShowNavbar] = useState(true);
-  const lastScrollY = useRef(0);
+  const [isScrolled, setIsScrolled] = useState(false);
   const { t, i18n } = useTranslation();
   const [isMounted, setIsMounted] = useState(false);
 
-  // Section highlight logic
   useEffect(() => {
-    const sections = document.querySelectorAll('section');
+    setIsMounted(true);
+  }, []);
+
+  useEffect(() => {
+    const sections = document.querySelectorAll('section[id]');
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
@@ -25,67 +27,30 @@ const Navbar = () => {
           }
         });
       },
-      { threshold: 0.6 }
+      { rootMargin: '-30% 0px -55% 0px' }
     );
 
     sections.forEach((section) => observer.observe(section));
-
-    return () => {
-      sections.forEach((section) => observer.unobserve(section));
-    };
+    return () => observer.disconnect();
   }, []);
 
-  // Scroll progress and navbar show/hide logic
   useEffect(() => {
     const handleScroll = () => {
-      // Progress bar calculation
       const scrollTop = window.scrollY;
       const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-      const progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+      const progress = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
       setScrollProgress(progress);
-
-      // Navbar hide/show on scroll direction
-      if (window.scrollY < 10) {
-        setShowNavbar(true);
-        lastScrollY.current = window.scrollY;
-        return;
-      }
-      if (window.scrollY > lastScrollY.current && window.scrollY > 80) {
-        // Scrolling down
-        setShowNavbar(false);
-      } else if (window.scrollY < lastScrollY.current) {
-        // Scrolling up
-        setShowNavbar(true);
-      }
-      lastScrollY.current = window.scrollY;
+      setIsScrolled(scrollTop > 16);
     };
 
     window.addEventListener('scroll', handleScroll, { passive: true });
+    handleScroll();
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  // Client-side mount check
-  useEffect(() => {
-    setIsMounted(true);
-  }, []);
-
-  const scrollToSection = (id: string) => {
-    const section = document.getElementById(id);
-    if (section) {
-      section.scrollIntoView({ behavior: 'smooth' });
-      setMenuOpen(false); // Close menu on mobile after click
-    }
-  };
-
-  const changeLanguage = (lng: string) => {
-    i18n.changeLanguage(lng);
-    setMenuOpen(false); // Close menu on mobile after language change
-  };
-
-  // Close menu on window resize if above 1300px
   useEffect(() => {
     const handleResize = () => {
-      if (window.innerWidth > 1300 && menuOpen) {
+      if (window.innerWidth > 860 && menuOpen) {
         setMenuOpen(false);
       }
     };
@@ -93,87 +58,130 @@ const Navbar = () => {
     return () => window.removeEventListener('resize', handleResize);
   }, [menuOpen]);
 
+  const scrollToSection = (id: string) => {
+    const section = document.getElementById(id);
+    if (section) {
+      section.scrollIntoView({ behavior: 'smooth' });
+      setMenuOpen(false);
+    }
+  };
+
+  const scrollToTop = () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    setMenuOpen(false);
+  };
+
+  const changeLanguage = (lng: string) => {
+    i18n.changeLanguage(lng);
+    setMenuOpen(false);
+  };
+
+  const currentLang = i18n.language?.startsWith('da') ? 'da' : 'en';
+
   return (
     <>
-      {/* Progress bar always visible at the top */}
-      <div className="navbar-progress-bar" style={{ width: `${scrollProgress}%` }} />
-      <nav className={`navbar${showNavbar ? '' : ' navbar--hidden'}`}>
-        <div className="navbar-brand">
-          <Image
-            src="/images/NewLogo.png"
-            alt="Logo"
-            className="navbar-logo"
-            width={48}
-            height={48}
-            priority
-            draggable={false}
-          />
+      <div className="navbar-progress-bar" style={{ width: `${scrollProgress}%` }} aria-hidden="true" />
+      <header className={`navbar${isScrolled ? ' navbar--scrolled' : ''}`}>
+        <div className="navbar-inner">
+          <button type="button" className="navbar-brand" onClick={scrollToTop} aria-label="Scroll to top">
+            <Image
+              src="/images/NewLogo.png"
+              alt=""
+              className="navbar-logo"
+              width={28}
+              height={28}
+              priority
+              draggable={false}
+            />
+            <span className="navbar-wordmark">Jonas Jensen</span>
+          </button>
+
+          <nav aria-label="Primary">
+            <ul className={`navbar-menu${menuOpen ? ' open' : ''}`}>
+              <li>
+                <button
+                  type="button"
+                  className={`nav-link${activeSection === 'focus' ? ' active' : ''}`}
+                  onClick={() => scrollToSection('focus')}
+                >
+                  {t('nav.about')}
+                </button>
+              </li>
+              <li>
+                <button
+                  type="button"
+                  className={`nav-link${activeSection === 'projects' ? ' active' : ''}`}
+                  onClick={() => scrollToSection('projects')}
+                >
+                  {t('nav.projects')}
+                </button>
+              </li>
+              <li>
+                <button
+                  type="button"
+                  className={`nav-link${activeSection === 'credentials' ? ' active' : ''}`}
+                  onClick={() => scrollToSection('credentials')}
+                >
+                  {t('nav.certificates')}
+                </button>
+              </li>
+              <li>
+                <button
+                  type="button"
+                  className={`nav-link${activeSection === 'contact' ? ' active' : ''}`}
+                  onClick={() => scrollToSection('contact')}
+                >
+                  {t('nav.contact')}
+                </button>
+              </li>
+              <li className="nav-divider" aria-hidden="true" />
+              {isMounted && (
+                <li className="navbar-language">
+                  <button
+                    type="button"
+                    className={`language-btn${currentLang === 'da' ? ' active' : ''}`}
+                    onClick={() => changeLanguage('da')}
+                    aria-label="Skift til dansk"
+                  >
+                    DA
+                  </button>
+                  <button
+                    type="button"
+                    className={`language-btn${currentLang === 'en' ? ' active' : ''}`}
+                    onClick={() => changeLanguage('en')}
+                    aria-label="Switch to English"
+                  >
+                    EN
+                  </button>
+                </li>
+              )}
+              <li>
+                <a
+                  href="/CV.pdf"
+                  className="nav-cv-btn"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => setMenuOpen(false)}
+                >
+                  {t('nav.cv')}
+                </a>
+              </li>
+            </ul>
+          </nav>
+
+          <button
+            type="button"
+            className={`navbar-hamburger${menuOpen ? ' open' : ''}`}
+            aria-label="Toggle navigation"
+            aria-expanded={menuOpen}
+            onClick={() => setMenuOpen((open) => !open)}
+          >
+            <span />
+            <span />
+          </button>
         </div>
-        <ul className={`navbar-menu${menuOpen ? ' open' : ''}`}>
-          <li
-            className={activeSection === 'aboutMe' ? 'active' : ''}
-            onClick={() => scrollToSection('aboutMe')}
-            data-text={t('nav.about')}
-          >
-            {t('nav.about')}
-          </li>
-          <li
-            className={activeSection === 'aboutProjects' ? 'active' : ''}
-            onClick={() => scrollToSection('aboutProjects')}
-            data-text={t('nav.projects')}
-          >
-            {t('nav.projects')}
-          </li>
-          <li
-            className={activeSection === 'myCertificates' ? 'active' : ''}
-            onClick={() => scrollToSection('myCertificates')}
-            data-text={t('nav.certificates')}
-          >
-            {t('nav.certificates')}
-          </li>
-
-          <li
-            className={activeSection === 'endingFooter' ? 'active' : ''}
-            onClick={() => scrollToSection('endingFooter')}
-            data-text={t('nav.contact')}
-          >
-            {t('nav.contact')}
-          </li>
-
-          {/* Language Switcher */}
-          {isMounted && (
-            <li className="navbar-language">
-              <button
-                className={`language-btn ${i18n.language === 'da' ? 'active' : ''}`}
-                onClick={() => changeLanguage('da')}
-                aria-label="Switch to Danish"
-              >
-                DA
-              </button>
-              <span className="language-separator">|</span>
-              <button
-                className={`language-btn ${i18n.language === 'en' ? 'active' : ''}`}
-                onClick={() => changeLanguage('en')}
-                aria-label="Switch to English"
-              >
-                EN
-              </button>
-            </li>
-          )}
-        </ul>
-        <button
-          className={`navbar-hamburger${menuOpen ? ' open' : ''}`}
-          aria-label="Toggle navigation"
-          aria-expanded={menuOpen}
-          onClick={() => setMenuOpen((open) => !open)}
-        >
-          <span />
-          <span />
-          <span />
-        </button>
-        {/* Optional: overlay for mobile menu */}
-        {menuOpen && <div className="navbar-overlay" onClick={() => setMenuOpen(false)} />}
-      </nav>
+      </header>
+      {menuOpen && <div className="navbar-overlay" onClick={() => setMenuOpen(false)} aria-hidden="true" />}
     </>
   );
 };

@@ -1,277 +1,250 @@
-/* Modern Navbar styles */
+.navbar-progress-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 2px;
+  background: var(--accent);
+  z-index: 1200;
+  transition: width 0.12s linear;
+  pointer-events: none;
+}
+
 .navbar {
   position: fixed;
   top: 0;
   left: 0;
-  width: 100%;
-  background: rgba(0, 31, 63, 0.90);
-  backdrop-filter: blur(8px);
-  box-shadow: 0 4px 24px rgba(0,0,0,0.18);
-  border-radius: 0 0 6px 6px;
+  right: 0;
   z-index: 1000;
-  padding: 0.5rem 2rem;
+  background: rgba(9, 13, 18, 0.72);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid transparent;
+  transition: background 0.25s ease, border-color 0.25s ease;
+}
+
+.navbar--scrolled {
+  background: rgba(9, 13, 18, 0.92);
+  border-bottom-color: var(--border-subtle);
+}
+
+.navbar-inner {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  height: 68px;
+  padding: 0 1.5rem;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  transition: background 0.3s, box-shadow 0.3s, transform 0.3s;
-}
-
-.navbar--hidden {
-  transform: translateY(-120%);
-  pointer-events: none;
 }
 
 .navbar-brand {
-  display: flex;
+  display: inline-flex;
   align-items: center;
+  gap: 0.65rem;
+  background: none;
+  border: none;
+  padding: 0.25rem 0;
+  cursor: pointer;
+  color: var(--text-primary);
+  font: inherit;
 }
 
 .navbar-logo {
-  width: 48px;
-  height: 48px;
+  width: 28px;
+  height: 28px;
   object-fit: contain;
-  display: block;
-  user-select: none;
+  border-radius: 6px;
+}
+
+.navbar-wordmark {
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+}
+
+.navbar-menu {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-link {
+  background: none;
+  border: none;
+  color: var(--text-secondary);
+  font-family: inherit;
+  font-size: 0.875rem;
+  font-weight: 500;
+  padding: 0.45rem 0.75rem;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: color 0.18s ease, background 0.18s ease;
+}
+
+.nav-link:hover {
+  color: var(--text-primary);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.nav-link.active {
+  color: var(--text-primary);
+  background: rgba(255, 255, 255, 0.07);
+}
+
+.nav-divider {
+  width: 1px;
+  height: 18px;
+  background: var(--border-subtle);
+  margin: 0 0.5rem;
+}
+
+.navbar-language {
+  display: inline-flex;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  padding: 2px;
   margin-right: 0.5rem;
+}
+
+.language-btn {
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.28rem 0.5rem;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: color 0.16s ease, background 0.16s ease;
+}
+
+.language-btn:hover {
+  color: var(--text-primary);
+}
+
+.language-btn.active {
+  color: var(--text-primary);
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.nav-cv-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 34px;
+  padding: 0 0.9rem;
+  border-radius: 8px;
+  background: var(--text-primary);
+  color: var(--bg-base);
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background 0.18s ease, transform 0.18s ease;
+}
+
+.nav-cv-btn:hover {
+  background: var(--accent-hover);
+  transform: translateY(-1px);
 }
 
 .navbar-hamburger {
   display: none;
   flex-direction: column;
   justify-content: center;
+  align-items: center;
+  gap: 6px;
   width: 38px;
   height: 38px;
   background: none;
-  border: none;
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
   cursor: pointer;
   z-index: 1100;
-  margin-left: 1rem;
-  margin-right: 0; /* Ensure flush right */
-  align-self: center;
 }
+
 .navbar-hamburger span {
   display: block;
-  height: 4px;
-  width: 100%;
-  background: #c8efff;
+  width: 18px;
+  height: 1.5px;
+  background: var(--text-primary);
   border-radius: 2px;
-  margin: 5px 0;
-  transition: 0.3s;
+  transition: transform 0.22s ease, opacity 0.22s ease;
 }
+
 .navbar-hamburger.open span:nth-child(1) {
-  transform: translateY(9px) rotate(45deg);
+  transform: translateY(3.75px) rotate(45deg);
 }
+
 .navbar-hamburger.open span:nth-child(2) {
-  opacity: 0;
-}
-.navbar-hamburger.open span:nth-child(3) {
-  transform: translateY(-9px) rotate(-45deg);
+  transform: translateY(-3.75px) rotate(-45deg);
 }
 
-.navbar-menu {
-  display: flex;
-  gap: 1.5rem;
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  font-size: 1.25rem;
-  font-family: 'Montserrat', sans-serif;
-  letter-spacing: 0.05em;
-  align-items: center;
-  transition: all 0.3s;
-}
-
-.navbar-menu li {
-  cursor: pointer;
-  padding: 0.5rem 1.5rem;
-  color: white;
-  border-radius: 12px;
-  transition: color 0.3s, background 0.3s, box-shadow 0.3s;
-  position: relative;
-  font-weight: 600;
-  /* Add this to prevent text shifting */
-  text-rendering: geometricPrecision;
-}
-
-/* Create a pseudo-element with the bold text to "reserve" the space */
-.navbar-menu li::after {
-  content: attr(data-text);
-  display: block;
-  font-weight: 600;
-  height: 0;
-  overflow: hidden;
-  visibility: hidden;
-  position: absolute;
-}
-
-.navbar-menu li[data-text]::after {
-  content: attr(data-text);
-  position: absolute;
-  left: 50%;
-  transform: translateX(-50%);
-  transition: opacity 0.3s ease, transform 0.3s ease;
-  opacity: 0;
-  pointer-events: none;
-}
-
-/* --- replace the global hover rule to exclude the language switcher --- */
-.navbar-menu li:not(.navbar-language):hover,
-.navbar-menu li.active {
-  color: #001f3f;
-  background: #c8efff;
-  font-weight: 600;
-  box-shadow: 0 2px 12px rgba(200,239,255,0.12);
-}
-
-/* --- keep the language pill stable (remove hover background change) --- */
-.navbar-language {
-  display: flex;
-  align-items: center;
-  background-color: rgba(10, 25, 47, 0.8); /* stable background */
-  padding: 0.35rem 0.6rem;
-  border-radius: 8px;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  gap: 0.4rem;
-  /* no hover background change on the container */
-}
-
-/* --- explicit styles for the buttons inside the language pill --- */
-.language-btn {
-  background: transparent;
-  border: none;
-  color: rgba(200, 239, 255, 0.75); /* visible by default */
-  cursor: pointer;
-  font-weight: 700;
-  font-size: 0.95rem;
-  padding: 0.25rem 0.45rem;
-  border-radius: 6px;
-  transition: color 0.18s ease, background 0.18s ease, transform 0.12s ease;
-}
-
-/* Hover only affects the individual language label */
-.language-btn:hover {
-  color: #ffffff;
-  background: rgba(200,239,255,0.06); /* subtle highlight behind the hovered label */
-  transform: translateY(-1px);
-}
-
-/* Active language — clear visible state */
-.language-btn.active {
-  color: #ffffff;
-  background: linear-gradient(90deg, rgba(200,239,255,0.06), rgba(200,239,255,0.02));
-  box-shadow: inset 0 -2px 0 rgba(200,239,255,0.06);
-  font-weight: 800;
-}
-
-/* Separator stays visible and subtle */
-.language-separator {
-  color: rgba(200, 239, 255, 0.45);
-  font-weight: 700;
-  padding: 0 0.25rem;
-  user-select: none;
-}
-
-/* Progress bar always visible at the top */
-.navbar-progress-bar {
-  position: fixed;
-  top: 0;
-  left: 0;
-  height: 5px;
-  width: 0;
-  background: linear-gradient(90deg, #f534f5 0%, #c8efff 100%);
-  z-index: 2000;
-  border-radius: 0 0 4px 4px;
-  transition: width 0.2s cubic-bezier(.77,0,.18,1);
-  box-shadow: 0 2px 8px rgba(200,239,255,0.18);
-  pointer-events: none;
-}
-
-/* Overlay for mobile menu */
 .navbar-overlay {
   position: fixed;
-  top: 0; left: 0; right: 0; bottom: 0;
-  background: rgba(0,0,0,0.25);
-  z-index: 900;
-  animation: fadeIn 0.2s;
-}
-@keyframes fadeIn {
-  from { opacity: 0; }
-  to { opacity: 1; }
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(4px);
+  z-index: 950;
 }
 
-/* Responsive styles for screens ≤1300px */
-@media (max-width: 1300px) {
-  .navbar {
-    padding: 0.5rem 1rem;
-  }
+@media (max-width: 860px) {
   .navbar-hamburger {
     display: flex;
-    position: static;
-    margin-left: 1rem;
-    margin-right: 0;
   }
+
   .navbar-menu {
     position: fixed;
     top: 0;
     right: 0;
-    height: 100vh;
-    width: 70vw;
-    max-width: 340px;
-    background: rgba(0, 31, 63, 0.97);
-    box-shadow: -4px 0 24px rgba(0,0,0,0.18);
+    bottom: 0;
+    width: min(300px, 82vw);
+    background: var(--bg-elevated);
+    border-left: 1px solid var(--border-subtle);
     flex-direction: column;
-    align-items: flex-start;
-    padding: 5rem 2rem 2rem 2rem;
-    gap: 1.5rem;
+    align-items: stretch;
+    padding: 5.5rem 1.5rem 2rem;
+    gap: 0.4rem;
     transform: translateX(100%);
-    transition: transform 0.3s cubic-bezier(.77,0,.18,1);
+    transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
     z-index: 1050;
-    border-radius: 18px 0 0 18px;
-    font-size: 1.5rem;
   }
+
   .navbar-menu.open {
     transform: translateX(0);
   }
-  .navbar-menu li {
+
+  .nav-link {
     width: 100%;
     text-align: left;
-    padding: 1rem 0.5rem;
-    font-size: 1.25rem;
+    padding: 0.75rem 0.9rem;
+    font-size: 1rem;
   }
-  .navbar-logo {
-    width: 38px;
-    height: 38px;
-    margin-right: 0.5rem;
-  }
-}
 
-/* Extra mobile tweaks for ≤600px */
-@media (max-width: 600px) {
-  .navbar-menu {
-    width: 100vw;
-    max-width: none;
-    padding: 4rem 1rem 1rem 1rem;
-    font-size: 1.1rem;
-  }
-  .navbar-logo {
-    width: 32px;
-    height: 32px;
-  }
-}
-
-/* Mobile language switcher */
-@media (max-width: 1300px) {
-  .navbar-language {
-    margin-left: 0;
-    margin-top: 1rem;
+  .nav-divider {
     width: 100%;
+    height: 1px;
+    margin: 0.75rem 0;
+  }
+
+  .navbar-language {
+    margin: 0 0 0.75rem;
     justify-content: center;
-    padding: 0.5rem 1rem;
-    background: rgba(255, 255, 255, 0.05);
   }
 
   .language-btn {
-    font-size: 1rem;
-    padding: 0.5rem 1rem;
+    flex: 1;
+    padding: 0.5rem;
+  }
+
+  .nav-cv-btn {
+    width: 100%;
+    height: 42px;
   }
 }

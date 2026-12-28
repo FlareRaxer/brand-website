@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
-import Script from 'next/script'; // Import the Script component
+import Script from 'next/script';
 import Navbar from "./components/Navbar";
 import LanguageProvider from "./components/LanguageProvider";
 import "./globals.css";
@@ -10,6 +10,7 @@ const geistSans = localFont({
   variable: "--font-geist-sans",
   weight: "100 900",
 });
+
 const geistMono = localFont({
   src: "./fonts/GeistMonoVF.woff",
   variable: "--font-geist-mono",
@@ -17,10 +18,17 @@ const geistMono = localFont({
 });
 
 export const metadata: Metadata = {
-  title: "Scharling's Portfolio",
-  description: "Jonas Jensen's Portfolio",
+  title: "Jonas Jensen — Flutter, Dart, Cybersecurity & AI",
+  description:
+    "Portfolio of Jonas Jensen, a Denmark-based developer building cross-platform Flutter & Dart apps backed by cybersecurity discipline and AI-assisted workflows.",
   icons: {
     icon: '/images/NewLogo.png',
+  },
+  openGraph: {
+    title: "Jonas Jensen — Flutter, Dart, Cybersecurity & AI",
+    description:
+      "Production Flutter & Dart apps, IBM Backend Certified (100%), Google Cybersecurity Certificate (90%), and AI-assisted engineering.",
+    type: "website",
   },
 };
 
@@ -30,11 +38,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="da" suppressHydrationWarning>
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
-      >
-        {/* Google Analytics Scripts */}
+    <html lang="en" suppressHydrationWarning>
+      <body className={`${geistSans.variable} ${geistMono.variable}`}>
         <Script
           strategy="afterInteractive"
           src="https://www.googletagmanager.com/gtag/js?id=G-WNGCG8E8PE"
@@ -51,8 +56,6 @@ export default function RootLayout({
             `,
           }}
         />
-        {/* End Google Analytics Scripts */}
-
         <LanguageProvider>
           <Navbar />
           {children}

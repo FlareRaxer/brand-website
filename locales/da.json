@@ -1,48 +1,85 @@
 {
   "hero": {
-    "title": "Sccharling",
-    "subtitle": "Velkommen til min Portfolio"
+    "eyebrow": "Flutter · Dart · Cybersikkerhed · AI",
+    "title": "Jonas Jensen",
+    "subtitle": "Jeg bygger cross-platform Flutter- og Dart-apps med fokus på sikker arkitektur og moderne AI-workflows.",
+    "primaryCta": "Se projekter",
+    "secondaryCta": "Download CV",
+    "githubLabel": "GitHub",
+    "linkedinLabel": "LinkedIn",
+    "emailLabel": "Email"
+  },
+  "metrics": {
+    "shipped": {
+      "value": "iOS & Android",
+      "label": "Hairplant-app live i begge stores"
+    },
+    "pillars": {
+      "value": "4",
+      "label": "Kerneområder: Flutter, Dart, Sikkerhed & AI"
+    },
+    "backend": {
+      "value": "100%",
+      "label": "IBM Backend Professional Certificate"
+    },
+    "security": {
+      "value": "90%",
+      "label": "Google Cybersecurity Certificate"
+    }
   },
   "nav": {
-    "about": "Hvem er jeg?",
+    "about": "Fokus",
     "projects": "Projekter",
     "certificates": "Certifikater",
     "contact": "Kontakt",
+    "cv": "CV",
     "language": "Sprog"
   },
   "about": {
-    "title": "Hvem er jeg?",
-    "eyebrow": "Profil",
-    "kicker": "Multimediedesigner",
+    "title": "Det jeg fokuserer på",
+    "subtitle": "Jeg kombinerer cross-platform app-udvikling med backend-fundamenter, cybersikkerhed og moderne AI-workflows — fra arkitektur til release i App Store og Google Play.",
+    "eyebrow": "Kernekompetencer",
+    "kicker": "Danmark · Åben for roller",
     "name": "Jonas Jensen",
-    "lead": "Jeg bygger apps og websites, som folk faktisk bruger. Fra design, frontend og backend og sikkerhed, så jeg har hele kæden med— fra skærmen til serveren og sikkerheden omkring den. Jeg stopper ikke ved det, jeg allerede can. Jeg lærer hele tiden nyt.",
-    "seeWork": "Se projekterne",
+    "lead": "Jeg bygger apps, som folk faktisk bruger — fra Flutter & Dart UI til backend-API'er, autentifikation og sikkerheden omkring dem. Jeg lærer hele tiden nyt og bruger AI-værktøjer pragmatisk til at levere hurtigere uden at gå på kompromis med kvaliteten.",
+    "seeWork": "Se udvalgt arbejde",
     "seeWorkEyebrow": "Arbejde",
-    "focusTitle": "Det jeg bygger",
-    "stackLabel": "Værktøjer jeg bruger",
+    "focusTitle": "Fire søjler",
+    "stackLabel": "Kerneteknologier",
     "focus": {
-      "apps": {
-        "title": "Apps",
-        "text": "Cross-platform Flutter til iOS, Android og web — fra første skærm til publicering i butikkerne.",
-        "proof": "Hairplant · Efterskole Mentor"
+      "flutter": {
+        "index": "01",
+        "title": "Flutter & Dart",
+        "text": "Cross-platform produktionsapps til iOS, Android og web. Ren widget-arkitektur, state management, billedupload-flows, push-notifikationer og fulde store-releases.",
+        "proof": "Hairplant · Live på iOS & Android"
       },
-      "web": {
-        "title": "Web",
-        "text": "Frontend i React, Next.js, Vue og Nuxt. Redesign, framework-migrering og CMS.",
-        "proof": "Hairplant Web · denne side"
+      "cyber": {
+        "index": "02",
+        "title": "Cybersikkerhed",
+        "text": "Sikkerhedstænkning i hele stacken med fokus på autentifikation, netværk, kryptering, trusselsdetektion og praktiske værktøjer som Linux, SQL, Python og SIEM.",
+        "proof": "Google Cybersecurity · 90%"
       },
-      "design": {
-        "title": "Design til kode",
-        "text": "Jeg designer i Figma og bygger det selv. Krydsfeltet mellem UI og implementering er der, jeg arbejder bedst.",
-        "proof": "Figma · UI/UX"
+      "ai": {
+        "index": "03",
+        "title": "AI & Automatisering",
+        "text": "Praktisk erfaring med AI-modeller og AI-assisterede udviklingsworkflows til hurtigere prototyping, refaktorering og UI-iteration med fokus på vedligeholdbar kode.",
+        "proof": "AI-drevne workflows · Hurtig leverance"
+      },
+      "backend": {
+        "index": "04",
+        "title": "Backend & Cloud",
+        "text": "Skalerbare backends, realtidsdatabaser, REST-API'er, containere og DevOps med Firebase, Supabase, Python, Django, Docker og Kubernetes.",
+        "proof": "IBM Backend Certificate · 100%"
       }
     }
   },
   "projects": {
-    "title": "Udvalgte Projekter",
-    "readMore": "Klik for mere",
-    "featuredLabel": "Udvalgt projekt",
-    "availableOnStores": "Nu på iOS & Android",
+    "title": "Udvalgte projekter",
+    "subtitle": "Skarpt fokus på live produktions-apps og moderne AI-assisteret udvikling.",
+    "eyebrow": "Arbejde",
+    "readMore": "Læs case",
+    "featuredLabel": "Udvalgt case study",
+    "availableOnStores": "Live på iOS & Android",
     "downloadOn": "Hent i",
     "getItOn": "Hent den på",
     "appStore": "App Store",
@@ -53,33 +90,29 @@
     "visitSiteEyebrow": "Besøg",
     "visitSiteAria": "Åbn Hairplants hjemmeside",
     "readStory": "Læs historien",
-    "now": {
-      "eyebrow": "I gang",
-      "kicker": "Hairplant",
-      "title": "Næste skridt",
-      "description": "Hairplant er live i App Store og på Google Play. Jeg splitter funktionalitet ud og fortsætter udviklingen. Der er altid nye projekter i pipelinen — kig på GitHub, eller skriv hvis du vil høre om det, der ikke ligger offentligt.",
-      "status": "Live",
-      "readHairplant": "Læs historien",
-      "readHairplantEyebrow": "Hairplant",
-      "contactCta": "Kontakt",
-      "contactCtaEyebrow": "Skriv"
-    },
+    "githubNote": "Flere eksperimenter, Dart-projekter og igangværende arbejde findes på GitHub.",
+    "githubCta": "Se GitHub",
     "portfolio": {
-      "title": "Portfolio Hjemmeside",
-      "description": "Min personlige portfolio, bygget med Next.js, React og TypeScript. Siden er designet med inspiration fra havet. Portfolioen er desuden en demonstration af forskellige AI modeller og deres formåen. Siden er overordnet genereret af AI",
-      "content1": "Dette portfolio er tænkt som mere end blot et galleri; det er en demonstration af mine tekniske og kreative evner. Det er bygget med Next.js, React og TypeScript for at opnå optimal ydeevne, typesikkerhed og en moderne udviklingsoplevelse. Hele designkonceptet er inspireret af et dyk i havet, hvor brugeren bevæger sig dybere ned gennem indholdet.",
-      "content2": "For at realisere den unikke brugeroplevelse har jeg implementeret flere custom-funktioner. En dynamisk scroll-progress bar viser, hvor langt 'dykket' er, og navigationen opdateres automatisk for at fremhæve den aktuelle sektion. Jeg har brugt CSS Modules til scopet styling og skabt subtile animationer for at gøre interaktionen levende og engagerende.",
-      "content3": "Som mit første større projekt i React har denne side været en fantastisk læringsrejse. Den har solidificeret min forståelse for React Hooks, komponentbaseret arkitektur og fordelene ved Next.js' server-side rendering. Projektet viser min evne til at kombinere teknisk implementering med et kreativt designkoncept."
+      "eyebrow": "Web & AI Engineering",
+      "title": "AI-assisteret Portfolio Website",
+      "description": "Min personlige portfolio bygget i Next.js, React og TypeScript — designet og itereret med moderne AI-workflows for høj fart, skarpt design og vedligeholdbar kode.",
+      "content1": "Denne portfolio er tænkt som mere end et galleri; den viser hvordan jeg kombinerer frontend-fundamenter med moderne AI-workflows. Bygget med Next.js, React og TypeScript for høj performance, typesikkerhed og ren komponentarkitektur.",
+      "content2": "Siden har fuld dansk/engelsk sprogunderstøttelse, responsivt design på tværs af desktop og mobil, tilgængelige projekt-moduler, scroll-indikator og et skarpt hierarki målrettet recruiters og tech-leads.",
+      "content3": "Projektet afspejler måden jeg arbejder på i praksis: skær støjen væk, fremhæv det vigtigste, iterér hurtigt med AI-værktøjer og kvalitetssikre hver detalje før release."
     },
     "hairplant": {
       "title": "Hairplant App",
       "status": "Live",
-      "description": "En cross-platform Flutter-app til hårtransplantationsforløb — nu live i App Store og på Google Play. Patienter følger deres fremskridt, uploader statusbilleder, får feedback fra eksperter og chatter direkte med klinikken.",
-      "content1": "Hairplant begyndte som en vision om at digitalisere og forbedre oplevelsen for kunder gennem deres hårtransplantationsforløb. Idéen var at skabe en alt-i-én platform, hvor brugere kunne følge deres fremskridt, uploade dokumentation og have direkte kontakt med deres klinik – alt sammen i lommen.<br/><br/>Projektet startede med omfattende research og brugerinterviews for at forstå de reelle behov. Herefter blev wireframes og prototyper udviklet i tæt samarbejde med klinikken og potentielle brugere for at sikre, at løsningen adresserede de rigtige udfordringer.",
-      "content2": "Udviklingen blev bygget på Flutter for at sikre en ensartet oplevelse på tværs af Android, iOS og web. Firebase blev valgt som backend-løsning på grund af dens skalerbarhed, realtids-database og indbyggede autentifikation.<br/><br/>En af de mest udfordrende aspekter var at designe et intuitivt upload-system for statusbilleder, hvor brugerne skulle kunne tage billeder på specifikke tidspunkter i deres forløb. Systemet skulle både være brugervenligt og sikre, at klinikken modtog den nødvendige dokumentation i høj kvalitet.",
-      "content3": "Appen inkluderer også et intelligent notifikationssystem, der minder brugerne om at uploade billeder på de rigtige dage i deres forløb. En integreret chat-funktion giver brugerne direkte adgang til support, hvilket har forbedret kundetilfredsheden markant.<br/><br/>Hairplant er nu live i App Store og på Google Play, med rigtige brugere på både iOS og Android. Projektet viser, at jeg kan tage et produkt fra idé til store-release — inklusive komplekse brugerflows, notifikationer og klinikkommunikation."
+      "description": "En cross-platform Flutter- og Dart-app der guider patienter gennem hele deres hårtransplantationsforløb — live i både App Store og Google Play. Med milepæle, guidet billedupload, påmindelser og direkte klinikchat.",
+      "highlights": [
+        "Bygget end-to-end i Flutter & Dart til iOS og Android",
+        "Firebase & Supabase backend med realtidschat og login",
+        "Guidet foto-upload og tidsplanlagte notifikationer"
+      ],
+      "content1": "Hairplant begyndte som en vision om at digitalisere og forbedre oplevelsen for kunder gennem deres hårtransplantationsforløb. Idéen var en alt-i-én platform, hvor brugere kunne følge deres fremskridt, uploade dokumentation og have direkte kontakt med deres klinik – alt sammen i lommen.<br/><br/>Projektet startede med omfattende research og brugerinterviews for at forstå de reelle behov. Herefter blev wireframes og prototyper udviklet i tæt samarbejde med klinikken og potentielle brugere for at sikre, at løsningen adresserede de rigtige udfordringer.",
+      "content2": "Udviklingen blev bygget på Flutter og Dart for at sikre en ensartet oplevelse på tværs af Android, iOS og web. Firebase og Supabase driver backenden for skalerbarhed, realtidsdata og indbygget autentifikation.<br/><br/>En af de mest udfordrende aspekter var at designe et intuitivt upload-system for statusbilleder, hvor brugerne tager billeder på specifikke tidspunkter i deres forløb. Systemet skulle både være brugervenligt og sikre klinikken ensartet dokumentation i høj kvalitet.",
+      "content3": "Appen inkluderer også et notifikationssystem, der minder brugerne om at uploade billeder på de rigtige dage. En integreret chat giver brugerne direkte adgang til support, hvilket har forbedret kundetilfredsheden markant.<br/><br/>Hairplant er live i App Store og på Google Play med rigtige brugere på både iOS og Android — fra idé til produktions-release."
     },
-    "currentWork": "Hairplant er nu live i App Store og på Google Play. Udviklingen fortsætter og en opdeling af funktionaliteterne er igang. Min passion for udvikling betyder, at jeg altid har nye projekter i gang. Udforsk mine offentlige repositorier på GitHub, eller kontakt mig direkte for at høre mere om mine private projekter og nuværende arbejde.",
     "internship": {
       "title": "Praktikprojekt",
       "description": "Udvikling af en komplet Flutter-administrationsapp med Firebase-backend til en skole-app. Projektet inkluderede et live-data dashboard, mentor-system og brugeradministration for at automatisere administrative processer.",
@@ -96,43 +129,43 @@
     }
   },
   "certificates": {
-    "title": "Certifikater",
-    "featuredLabel": "Certifikat",
+    "title": "Certifikater & uddannelse",
+    "subtitle": "Strukturerede fundamenter der understøtter min praktiske app-udvikling.",
+    "eyebrow": "Verificeret læring",
+    "featuredLabel": "Gennemført",
     "completedBadge": "Gennemført",
     "inProgressLabel": "I gang",
     "viewCertificate": "Se certifikat",
     "viewCertificateEyebrow": "Coursera",
     "viewCertificateAria": "Åbn IBM-certifikatet på Coursera",
     "aboutCourse": "Om kurset",
-    "aboutCourseEyebrow": "Læs mere",
+    "aboutCourseEyebrow": "Pensum",
     "ibm": {
+      "issuer": "IBM",
       "title": "IBM Backend Professional Certificate",
-      "description": "Professionel backend-certificering med praktisk arbejde i Python, Django, containere, databaser og DevOps — fra API-design til deployment.",
+      "description": "Professionel backend-certificering med praktisk arbejde i Python, Django, Docker-containere, Kubernetes, databaser, microservices og DevOps — fra API-design til deployment.",
       "progress": "100%"
     },
     "google": {
+      "issuer": "Google",
       "title": "Google Cybersecurity Professional Certificate",
-      "description": "Grundlæggende cybersikkerhed: netværk, kryptering, trusselsdetektion og praktiske værktøjer som Python, Linux, SQL og SIEM.",
+      "description": "Praktisk cybersikkerhed: netværkssikkerhed, kryptering, risikovurdering, trusselsdetektion og værktøjer som Linux, SQL, Python og SIEM.",
       "aboutCourseAria": "Læs mere om Google Cybersecurity-kurset",
       "progress": "90%"
     }
   },
   "contact": {
-    "title": "Kontakt mig",
-    "eyebrow": "Kontakt",
-    "kicker": "Åben",
-    "headline": "Lad os tale om næste projekt",
-    "description": "Jeg bygger apps og web fra Figma til release. Skriv hvis du søger en frontend- og Flutter-udvikler til et team eller et produkt.",
-    "plaqueName": "JJ",
-    "plaqueRole": "Frontend & Flutter",
-    "plaquePlace": "Danmark",
-    "email": "Email",
-    "emailEyebrow": "Skriv til",
+    "eyebrow": "Tag kontakt",
+    "title": "Lad os bygge noget solidt sammen",
+    "description": "Jeg er baseret i Danmark og åben for roller inden for Flutter- & Dart-udvikling, cybersikkerhed og AI-drevne produktteams. Skriv endelig eller hent mit CV.",
+    "email": "Send email",
+    "emailEyebrow": "Direkte",
     "github": "GitHub",
     "githubEyebrow": "Kode",
     "linkedin": "LinkedIn",
-    "linkedinEyebrow": "Netværk",
+    "linkedinEyebrow": "Profil",
     "downloadCv": "Download CV",
-    "cvEyebrow": "PDF"
+    "cvEyebrow": "PDF",
+    "footerNote": "Jonas Jensen · Flutter, Dart, Cybersikkerhed & AI"
   }
 }
