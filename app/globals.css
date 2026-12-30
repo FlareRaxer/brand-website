@@ -15,8 +15,18 @@
   --accent: #38bdf8;
   --accent-soft: rgba(56, 189, 248, 0.12);
   --accent-hover: #7dd3fc;
+  --accent-flutter: #38bdf8;
+  --accent-flutter-soft: rgba(56, 189, 248, 0.12);
+  --accent-cyber: #34d399;
+  --accent-cyber-soft: rgba(52, 211, 153, 0.12);
+  --accent-ai: #fbbf24;
+  --accent-ai-soft: rgba(251, 191, 36, 0.12);
+  --accent-backend: #60a5fa;
+  --accent-backend-soft: rgba(96, 165, 250, 0.12);
   --emerald: #34d399;
   --emerald-soft: rgba(52, 211, 153, 0.12);
+  --amber: #fbbf24;
+  --amber-soft: rgba(251, 191, 36, 0.12);
   --container-max: 1120px;
 }
 

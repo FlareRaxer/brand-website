@@ -3,6 +3,7 @@
     "eyebrow": "Flutter · Dart · Cybersecurity · AI",
     "title": "Jonas Jensen",
     "subtitle": "Building cross-platform Flutter & Dart apps backed by secure architecture and AI-assisted workflows.",
+    "availability": "Available for roles · Denmark / Remote",
     "primaryCta": "View projects",
     "secondaryCta": "Download CV",
     "githubLabel": "GitHub",
@@ -51,34 +52,35 @@
         "index": "01",
         "title": "Flutter & Dart",
         "text": "Production cross-platform apps for iOS, Android, and web. Clean widget architecture, state management, photo upload flows, push notifications, and full App Store / Google Play releases.",
-        "proof": "Hairplant · Live on iOS & Android"
+        "proof": "Hairplant · KOBEE"
       },
       "cyber": {
         "index": "02",
         "title": "Cybersecurity",
         "text": "Security-minded engineering covering authentication, network fundamentals, encryption, threat detection, and practical tools like Linux, SQL, Python, and SIEM.",
-        "proof": "Google Cybersecurity · 90%"
+        "proof": "Google Cybersecurity · 90% · Supabase RLS"
       },
       "ai": {
         "index": "03",
         "title": "AI & Automation",
         "text": "Hands-on experience integrating AI models and AI-assisted development workflows to accelerate prototyping, refactoring, and UI iteration while keeping code maintainable.",
-        "proof": "AI-driven workflows · Rapid shipping"
+        "proof": "KOBEE AI roadmap · AI workflows"
       },
       "backend": {
         "index": "04",
         "title": "Backend & Cloud",
         "text": "Scalable backends, real-time databases, REST APIs, containerization, and DevOps practices using Firebase, Supabase, Python, Django, Docker, and Kubernetes.",
-        "proof": "IBM Backend Certificate · 100%"
+        "proof": "IBM Backend · 100% · Supabase"
       }
     }
   },
   "projects": {
     "title": "Selected projects",
-    "subtitle": "Focused on shipped production mobile engineering and modern AI-assisted development.",
+    "subtitle": "Focused on shipped production mobile engineering, real-time architecture, and AI-assisted development.",
     "eyebrow": "Work",
     "readMore": "View case study",
     "featuredLabel": "Featured case study",
+    "inProgressLabel": "In progress",
     "availableOnStores": "Live on iOS & Android",
     "downloadOn": "Download on the",
     "getItOn": "Get it on",
@@ -92,6 +94,20 @@
     "readStory": "Read case study",
     "githubNote": "More experiments, Dart packages, and ongoing work are available on GitHub.",
     "githubCta": "Browse GitHub",
+    "kobee": {
+      "eyebrow": "Mobile · Web · Real-time Backend",
+      "title": "KOBEE",
+      "status": "In progress",
+      "description": "Subscription-based coffee platform uniting Flutter apps (customer app & barista queue display), a Next.js 15 web experience, and a real-time Supabase/PostgreSQL 17 backend — built for sub-200 ms live order sync and Row Level Security.",
+      "highlights": [
+        "Flutter & Dart monorepo with customer app, barista tablet & shared kobee_core",
+        "Supabase / PostgreSQL 17 with RLS, SQL triggers & < 200 ms WebSocket sync",
+        "Next.js 15 web foundation & path-filtered GitHub Actions CI/CD"
+      ],
+      "content1": "KOBEE brings mobile ordering, subscriptions, live queue management, and store operations together in a single monorepo (<code>/mobile</code>, <code>/web</code>, <code>/supabase</code>). The goal is a fast, cohesive platform where customers skip the line and baristas always see live wait times.",
+      "content2": "<strong>Mobile (Flutter & Dart):</strong> Customer app for iOS/Android, a dedicated barista tablet queue display, and a shared <code>kobee_core</code> package managed in a Dart pub workspace.<br/><br/><strong>Web (Next.js 15 & Tailwind):</strong> Brand site and pricing live today, with an analytics dashboard covering MRR, churn, and AI demand forecasting lined up next.",
+      "content3": "<strong>Backend (Supabase & PostgreSQL 17):</strong> Secured with Row Level Security (RLS), real-time WebSocket synchronization (&lt; 200 ms), and SQL triggers powering live queue and wait-time calculations.<br/><br/><strong>CI/CD & Status:</strong> Path-filtered GitHub Actions workflows for web, mobile, and supabase (prepared for Vercel and Codemagic). Core architecture, pub workspace, web foundation, and SQL migrations (<code>stores</code>, <code>orders</code>, <code>store_overview</code>) are in place — MobilePay/Stripe payments, push notifications, and the AI layer are planned next."
+    },
     "portfolio": {
       "eyebrow": "Web & AI Engineering",
       "title": "AI-Assisted Portfolio Website",
@@ -159,6 +175,8 @@
     "title": "Let's build something solid together",
     "description": "I'm based in Denmark and open to roles in Flutter & Dart development, cybersecurity-focused engineering, and AI-enabled product teams. Feel free to reach out or grab my CV.",
     "email": "Email me",
+    "copyEmail": "Copy email",
+    "copiedEmail": "Email copied",
     "emailEyebrow": "Direct",
     "github": "GitHub",
     "githubEyebrow": "Code",

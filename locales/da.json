@@ -3,6 +3,7 @@
     "eyebrow": "Flutter · Dart · Cybersikkerhed · AI",
     "title": "Jonas Jensen",
     "subtitle": "Jeg bygger cross-platform Flutter- og Dart-apps med fokus på sikker arkitektur og moderne AI-workflows.",
+    "availability": "Åben for roller · Danmark / Remote",
     "primaryCta": "Se projekter",
     "secondaryCta": "Download CV",
     "githubLabel": "GitHub",
@@ -51,34 +52,35 @@
         "index": "01",
         "title": "Flutter & Dart",
         "text": "Cross-platform produktionsapps til iOS, Android og web. Ren widget-arkitektur, state management, billedupload-flows, push-notifikationer og fulde store-releases.",
-        "proof": "Hairplant · Live på iOS & Android"
+        "proof": "Hairplant · KOBEE"
       },
       "cyber": {
         "index": "02",
         "title": "Cybersikkerhed",
         "text": "Sikkerhedstænkning i hele stacken med fokus på autentifikation, netværk, kryptering, trusselsdetektion og praktiske værktøjer som Linux, SQL, Python og SIEM.",
-        "proof": "Google Cybersecurity · 90%"
+        "proof": "Google Cybersecurity · 90% · Supabase RLS"
       },
       "ai": {
         "index": "03",
         "title": "AI & Automatisering",
         "text": "Praktisk erfaring med AI-modeller og AI-assisterede udviklingsworkflows til hurtigere prototyping, refaktorering og UI-iteration med fokus på vedligeholdbar kode.",
-        "proof": "AI-drevne workflows · Hurtig leverance"
+        "proof": "KOBEE AI-roadmap · AI-workflows"
       },
       "backend": {
         "index": "04",
         "title": "Backend & Cloud",
         "text": "Skalerbare backends, realtidsdatabaser, REST-API'er, containere og DevOps med Firebase, Supabase, Python, Django, Docker og Kubernetes.",
-        "proof": "IBM Backend Certificate · 100%"
+        "proof": "IBM Backend · 100% · Supabase"
       }
     }
   },
   "projects": {
     "title": "Udvalgte projekter",
-    "subtitle": "Skarpt fokus på live produktions-apps og moderne AI-assisteret udvikling.",
+    "subtitle": "Skarpt fokus på live produktions-apps, realtidsarkitektur og AI-assisteret udvikling.",
     "eyebrow": "Arbejde",
     "readMore": "Læs case",
     "featuredLabel": "Udvalgt case study",
+    "inProgressLabel": "Under udvikling",
     "availableOnStores": "Live på iOS & Android",
     "downloadOn": "Hent i",
     "getItOn": "Hent den på",
@@ -92,6 +94,20 @@
     "readStory": "Læs historien",
     "githubNote": "Flere eksperimenter, Dart-projekter og igangværende arbejde findes på GitHub.",
     "githubCta": "Se GitHub",
+    "kobee": {
+      "eyebrow": "Mobil · Web · Realtids-backend",
+      "title": "KOBEE",
+      "status": "Under udvikling",
+      "description": "Abonnementsbaseret kaffeplatform der samler Flutter-apps (kundeapp & barista-køskærm), Next.js 15-web og realtids-backend i Supabase/PostgreSQL 17 — bygget med RLS og live synkronisering under 200 ms.",
+      "highlights": [
+        "Flutter & Dart monorepo med kundeapp, barista-tablet og delt kobee_core-pakke",
+        "Supabase / PostgreSQL 17 med RLS, SQL-triggers & WebSocket-sync (< 200 ms)",
+        "Next.js 15-web og sti-filtreret GitHub Actions CI/CD"
+      ],
+      "content1": "KOBEE samler mobilbestilling, abonnement, live kø-styring og butiksdrift i ét samlet monorepo (<code>/mobile</code>, <code>/web</code>, <code>/supabase</code>). Målet er en hurtig og sammenhængende platform, hvor kunder springer køen over, og baristaer altid har live overblik over ventetider.",
+      "content2": "<strong>Mobil (Flutter & Dart):</strong> Kundeapp til iOS/Android, dedikeret barista-tabletdisplay og en delt <code>kobee_core</code>-pakke organiseret i et Dart pub-workspace.<br/><br/><strong>Web (Next.js 15 & Tailwind):</strong> Brand-site og priser er bygget op, og et analytics-dashboard (MRR, churn og AI forecasting) er næste skridt.",
+      "content3": "<strong>Backend (Supabase & PostgreSQL 17):</strong> Sikret med Row Level Security (RLS), realtids WebSocket-synkronisering (&lt; 200 ms) og SQL-triggers til live kø- og ventetidsberegning.<br/><br/><strong>CI/CD & Status:</strong> Sti-filtreret GitHub Actions til web, mobile og supabase (forberedt til Vercel og Codemagic). Kernearkitektur, pub-workspace, web-fundament og SQL-migrationer (<code>stores</code>, <code>orders</code>, <code>store_overview</code>) er på plads — betalinger (MobilePay/Stripe), push-notifikationer og AI-lag er planlagt."
+    },
     "portfolio": {
       "eyebrow": "Web & AI Engineering",
       "title": "AI-assisteret Portfolio Website",
@@ -159,6 +175,8 @@
     "title": "Lad os bygge noget solidt sammen",
     "description": "Jeg er baseret i Danmark og åben for roller inden for Flutter- & Dart-udvikling, cybersikkerhed og AI-drevne produktteams. Skriv endelig eller hent mit CV.",
     "email": "Send email",
+    "copyEmail": "Kopiér email",
+    "copiedEmail": "Email kopieret",
     "emailEyebrow": "Direkte",
     "github": "GitHub",
     "githubEyebrow": "Kode",

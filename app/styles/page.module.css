@@ -57,6 +57,25 @@
   color: var(--text-secondary);
 }
 
+.heroAvailability {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin: 1.15rem 0 0;
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--emerald);
+}
+
+.availabilityDot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--emerald);
+  flex-shrink: 0;
+}
+
 .heroActions {
   display: flex;
   flex-wrap: wrap;
@@ -191,6 +210,22 @@
   color: var(--text-secondary);
 }
 
+.metric_shipped .metricValue {
+  color: var(--accent-flutter);
+}
+
+.metric_pillars .metricValue {
+  color: var(--text-primary);
+}
+
+.metric_backend .metricValue {
+  color: var(--emerald);
+}
+
+.metric_security .metricValue {
+  color: var(--amber);
+}
+
 /* ---------- Sections ---------- */
 .section {
   padding: 5.5rem 0;
@@ -282,6 +317,46 @@
   color: var(--accent);
 }
 
+.pillar_flutter {
+  background:
+    radial-gradient(ellipse 70% 55% at 0% 0%, rgba(56, 189, 248, 0.07), transparent 65%),
+    var(--bg-card);
+}
+.pillar_flutter .focusIndex,
+.pillar_flutter .focusProof {
+  color: var(--accent-flutter);
+}
+
+.pillar_cyber {
+  background:
+    radial-gradient(ellipse 70% 55% at 0% 0%, rgba(52, 211, 153, 0.07), transparent 65%),
+    var(--bg-card);
+}
+.pillar_cyber .focusIndex,
+.pillar_cyber .focusProof {
+  color: var(--accent-cyber);
+}
+
+.pillar_ai {
+  background:
+    radial-gradient(ellipse 70% 55% at 0% 0%, rgba(251, 191, 36, 0.07), transparent 65%),
+    var(--bg-card);
+}
+.pillar_ai .focusIndex,
+.pillar_ai .focusProof {
+  color: var(--accent-ai);
+}
+
+.pillar_backend {
+  background:
+    radial-gradient(ellipse 70% 55% at 0% 0%, rgba(96, 165, 250, 0.07), transparent 65%),
+    var(--bg-card);
+}
+.pillar_backend .focusIndex,
+.pillar_backend .focusProof {
+  color: var(--accent-backend);
+}
+
 .stackRow {
   list-style: none;
   display: flex;
@@ -308,7 +383,9 @@
   gap: 2.5rem;
   padding: 2.25rem;
   border-radius: 20px;
-  background: var(--bg-card);
+  background:
+    radial-gradient(ellipse 55% 65% at 18% 50%, rgba(52, 211, 153, 0.08), transparent 70%),
+    var(--bg-card);
   border: 1px solid var(--border-subtle);
   cursor: pointer;
   transition: border-color 0.22s ease, background 0.22s ease;
@@ -316,7 +393,9 @@
 
 .featuredCard:hover {
   border-color: var(--border-strong);
-  background: var(--bg-card-hover);
+  background:
+    radial-gradient(ellipse 55% 65% at 18% 50%, rgba(52, 211, 153, 0.12), transparent 70%),
+    var(--bg-card-hover);
 }
 
 .phoneStage {
@@ -520,6 +599,85 @@
   gap: 0.55rem;
 }
 
+/* KOBEE featured showcase card */
+.kobeeCard {
+  margin-top: 1.5rem;
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 2.5rem;
+  padding: 2.25rem;
+  border-radius: 20px;
+  background:
+    radial-gradient(ellipse 55% 70% at 85% 50%, rgba(251, 191, 36, 0.08), transparent 70%),
+    var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  cursor: pointer;
+  transition: border-color 0.22s ease, background 0.22s ease;
+}
+
+.kobeeCard:hover {
+  border-color: var(--border-strong);
+  background:
+    radial-gradient(ellipse 55% 70% at 85% 50%, rgba(251, 191, 36, 0.12), transparent 70%),
+    var(--bg-card-hover);
+}
+
+.cardEyebrowAmber {
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 0.74rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--amber);
+}
+
+.kobeeTitle {
+  margin: 0 0 0.9rem;
+  font-size: clamp(1.5rem, 2.5vw, 2rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: var(--text-primary);
+}
+
+.highlightsAmber li::before {
+  color: var(--amber);
+}
+
+.inlineLinkAmber {
+  color: var(--amber);
+}
+
+.inlineLinkAmber:hover {
+  color: #fde68a;
+}
+
+.kobeeStage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 360px;
+}
+
+.kobeePhoneFrame {
+  width: min(230px, 72%);
+  border-radius: 28px;
+  overflow: hidden;
+  box-shadow: 0 24px 52px rgba(0, 0, 0, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: #f8f7fc;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.kobeeCard:hover .kobeePhoneFrame {
+  transform: translateY(-6px);
+}
+
+.kobeePhoneImg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
 /* Supporting project row */
 .projectRowCard {
   margin-top: 1.25rem;
@@ -670,6 +828,30 @@
   background: var(--emerald);
 }
 
+.progressAmber {
+  background: var(--amber);
+}
+
+.progressBadgeAmber {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.18rem 0.55rem;
+  border-radius: 999px;
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--amber);
+  background: var(--amber-soft);
+}
+
+.credentialInProgress {
+  background:
+    radial-gradient(ellipse 65% 55% at 100% 0%, rgba(251, 191, 36, 0.06), transparent 65%),
+    var(--bg-card);
+}
+
 .credentialActions {
   display: flex;
   flex-wrap: wrap;
@@ -689,6 +871,7 @@
   border: 1px solid var(--border-subtle);
   background:
     radial-gradient(ellipse 60% 80% at 90% 10%, rgba(56, 189, 248, 0.08), transparent 65%),
+    radial-gradient(ellipse 50% 60% at 10% 90%, rgba(52, 211, 153, 0.06), transparent 65%),
     var(--bg-card);
   text-align: center;
   display: flex;
@@ -718,6 +901,12 @@
   flex-wrap: wrap;
   justify-content: center;
   gap: 0.75rem;
+}
+
+.copiedBtn {
+  border-color: rgba(52, 211, 153, 0.45);
+  color: var(--emerald);
+  background: var(--emerald-soft);
 }
 
 .footer {
@@ -753,6 +942,7 @@
   }
 
   .featuredCard,
+  .kobeeCard,
   .projectRowCard,
   .credentialsGrid {
     grid-template-columns: 1fr;
@@ -760,6 +950,12 @@
 
   .phoneStage {
     min-height: 340px;
+  }
+
+  .kobeeStage {
+    order: -1;
+    min-height: auto;
+    padding: 0.5rem 0;
   }
 }
 
@@ -777,6 +973,7 @@
   }
 
   .featuredCard,
+  .kobeeCard,
   .projectRowCard,
   .credentialCard,
   .contactCard {

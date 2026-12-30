@@ -63,10 +63,22 @@ const METRIC_KEYS = ['shipped', 'pillars', 'backend', 'security'] as const;
 
 export default function Home() {
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
+  const [emailCopied, setEmailCopied] = useState(false);
   const { t } = useTranslation();
+
+  const handleCopyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText('jonaskruse123@gmail.com');
+      setEmailCopied(true);
+      window.setTimeout(() => setEmailCopied(false), 2200);
+    } catch {
+      window.location.href = 'mailto:jonaskruse123@gmail.com';
+    }
+  };
 
   const projectsData: Project[] = useMemo(() => {
     const hairplantHighlights = t('projects.hairplant.highlights', { returnObjects: true });
+    const kobeeHighlights = t('projects.kobee.highlights', { returnObjects: true });
 
     return [
       {
@@ -93,6 +105,23 @@ export default function Home() {
           { type: 'image', content: '/images/hairplant-ios-2.png', altText: 'Hairplant daily aftercare routine' },
           { type: 'text', content: t('projects.hairplant.content3') },
           { type: 'image', content: '/images/hairplant-ios-3.png', altText: 'Hairplant guides screen' },
+        ],
+      },
+      {
+        id: 5,
+        title: t('projects.kobee.title'),
+        description: t('projects.kobee.description'),
+        image: '/images/kobee-home.png',
+        altText: 'KOBEE app home screen',
+        eyebrow: t('projects.kobee.eyebrow'),
+        status: t('projects.kobee.status'),
+        technologies: ['Flutter', 'Dart', 'Next.js', 'TypeScript', 'Supabase', 'PostgreSQL'],
+        highlights: Array.isArray(kobeeHighlights) ? (kobeeHighlights as string[]) : [],
+        content: [
+          { type: 'text', content: t('projects.kobee.content1') },
+          { type: 'image', content: '/images/kobee-home.png', altText: 'KOBEE app home screen' },
+          { type: 'text', content: t('projects.kobee.content2') },
+          { type: 'text', content: t('projects.kobee.content3') },
         ],
       },
       {
@@ -177,6 +206,11 @@ export default function Home() {
               <h1 className={styles.heroTitle}>{t('hero.title')}</h1>
               <p className={styles.heroSubtitle}>{t('hero.subtitle')}</p>
 
+              <p className={styles.heroAvailability}>
+                <span className={styles.availabilityDot} aria-hidden="true" />
+                {t('hero.availability')}
+              </p>
+
               <div className={styles.heroActions}>
                 <button type="button" className={styles.primaryBtn} onClick={scrollToProjects}>
                   {t('hero.primaryCta')}
@@ -224,7 +258,11 @@ export default function Home() {
           {/* Key figures strip */}
           <div className={styles.metricsStrip} role="list">
             {METRIC_KEYS.map((key) => (
-              <div key={key} className={styles.metricItem} role="listitem">
+              <div
+                key={key}
+                className={`${styles.metricItem} ${styles[`metric_${key}`]}`}
+                role="listitem"
+              >
                 <span className={styles.metricValue}>{t(`metrics.${key}.value`)}</span>
                 <span className={styles.metricLabel}>{t(`metrics.${key}.label`)}</span>
               </div>
@@ -244,7 +282,7 @@ export default function Home() {
 
           <div className={styles.focusGrid}>
             {FOCUS_KEYS.map((key) => (
-              <article key={key} className={styles.focusCard}>
+              <article key={key} className={`${styles.focusCard} ${styles[`pillar_${key}`]}`}>
                 <span className={styles.focusIndex}>{t(`about.focus.${key}.index`)}</span>
                 <h3>{t(`about.focus.${key}.title`)}</h3>
                 <p>{t(`about.focus.${key}.text`)}</p>
@@ -342,43 +380,100 @@ export default function Home() {
             </article>
           )}
 
-          {supportingProjects.map((project) => (
-            <article
-              key={project.id}
-              className={styles.projectRowCard}
-              onClick={() => openProjectModal(project)}
-            >
-              <div className={styles.projectThumb}>
-                <Image
-                  src={project.image}
-                  alt={project.altText}
-                  width={640}
-                  height={400}
-                  className={styles.projectThumbImg}
-                />
-              </div>
-              <div className={styles.projectRowBody}>
-                {project.eyebrow && <span className={styles.cardEyebrow}>{project.eyebrow}</span>}
-                <h3>{project.title}</h3>
-                <p className={styles.cardDescription}>{project.description}</p>
-                <ul className={styles.techTags}>
-                  {project.technologies.map((tech) => (
-                    <li key={tech}>{tech}</li>
-                  ))}
-                </ul>
-                <button
-                  type="button"
-                  className={styles.inlineLinkBtn}
-                  onClick={(event) => {
-                    event.stopPropagation();
-                    openProjectModal(project);
-                  }}
-                >
-                  {t('projects.readMore')} <span aria-hidden="true">→</span>
-                </button>
-              </div>
-            </article>
-          ))}
+          {supportingProjects.map((project) =>
+            project.id === 5 ? (
+              <article
+                key={project.id}
+                className={styles.kobeeCard}
+                onClick={() => openProjectModal(project)}
+              >
+                <div className={styles.featuredContent}>
+                  <div className={styles.cardTopMeta}>
+                    {project.eyebrow && <span className={styles.cardEyebrowAmber}>{project.eyebrow}</span>}
+                    {project.status && (
+                      <span className={styles.progressBadgeAmber}>{project.status}</span>
+                    )}
+                  </div>
+
+                  <h3 className={styles.kobeeTitle}>{project.title}</h3>
+                  <p className={styles.cardDescription}>{project.description}</p>
+
+                  {project.highlights && project.highlights.length > 0 && (
+                    <ul className={`${styles.highlightsList} ${styles.highlightsAmber}`}>
+                      {project.highlights.map((item) => (
+                        <li key={item}>{item}</li>
+                      ))}
+                    </ul>
+                  )}
+
+                  <ul className={styles.techTags}>
+                    {project.technologies.map((tech) => (
+                      <li key={tech}>{tech}</li>
+                    ))}
+                  </ul>
+
+                  <button
+                    type="button"
+                    className={`${styles.inlineLinkBtn} ${styles.inlineLinkAmber}`}
+                    onClick={(event) => {
+                      event.stopPropagation();
+                      openProjectModal(project);
+                    }}
+                  >
+                    {t('projects.readStory')} <span aria-hidden="true">→</span>
+                  </button>
+                </div>
+
+                <div className={styles.kobeeStage}>
+                  <div className={styles.kobeePhoneFrame}>
+                    <Image
+                      src={project.image}
+                      alt={project.altText}
+                      width={390}
+                      height={740}
+                      className={styles.kobeePhoneImg}
+                    />
+                  </div>
+                </div>
+              </article>
+            ) : (
+              <article
+                key={project.id}
+                className={styles.projectRowCard}
+                onClick={() => openProjectModal(project)}
+              >
+                <div className={styles.projectThumb}>
+                  <Image
+                    src={project.image}
+                    alt={project.altText}
+                    width={640}
+                    height={400}
+                    className={styles.projectThumbImg}
+                  />
+                </div>
+                <div className={styles.projectRowBody}>
+                  {project.eyebrow && <span className={styles.cardEyebrow}>{project.eyebrow}</span>}
+                  <h3>{project.title}</h3>
+                  <p className={styles.cardDescription}>{project.description}</p>
+                  <ul className={styles.techTags}>
+                    {project.technologies.map((tech) => (
+                      <li key={tech}>{tech}</li>
+                    ))}
+                  </ul>
+                  <button
+                    type="button"
+                    className={styles.inlineLinkBtn}
+                    onClick={(event) => {
+                      event.stopPropagation();
+                      openProjectModal(project);
+                    }}
+                  >
+                    {t('projects.readMore')} <span aria-hidden="true">→</span>
+                  </button>
+                </div>
+              </article>
+            )
+          )}
 
           <div className={styles.githubStrip}>
             <p>{t('projects.githubNote')}</p>
@@ -450,10 +545,10 @@ export default function Home() {
               </div>
             </article>
 
-            <article className={styles.credentialCard}>
+            <article className={`${styles.credentialCard} ${styles.credentialInProgress}`}>
               <div className={styles.credentialTop}>
                 <span className={styles.issuerLabel}>{t('certificates.google.issuer')}</span>
-                <span className={styles.progressBadge}>{t('certificates.inProgressLabel')}</span>
+                <span className={styles.progressBadgeAmber}>{t('certificates.inProgressLabel')}</span>
               </div>
 
               <h3>{t('certificates.google.title')}</h3>
@@ -465,7 +560,7 @@ export default function Home() {
                   <span className={styles.progressValue}>{t('certificates.google.progress')}</span>
                 </div>
                 <div className={styles.progressTrack}>
-                  <div className={styles.progressFill} style={{ width: '90%' }} />
+                  <div className={`${styles.progressFill} ${styles.progressAmber}`} style={{ width: '90%' }} />
                 </div>
               </div>
 
@@ -504,6 +599,13 @@ export default function Home() {
                 {t('contact.email')}
                 <span aria-hidden="true">→</span>
               </a>
+              <button
+                type="button"
+                className={`${styles.secondaryBtn}${emailCopied ? ` ${styles.copiedBtn}` : ''}`}
+                onClick={handleCopyEmail}
+              >
+                {emailCopied ? t('contact.copiedEmail') : t('contact.copyEmail')}
+              </button>
               <a
                 href="/CV.pdf"
                 className={styles.secondaryBtn}
